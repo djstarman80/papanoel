@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuenta Regresiva Navideña — Llegada de Papá Noel</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Mountains of Christmas / Fredoka -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Configuración tipográfica y fondo base */
+    :root {
+      --bg-night-top: #061224;
+      --bg-night-mid: #0c2240;
+      --bg-night-low: #133158;
+      --accent-gold: #fbbf24;
+      --accent-red: #ef4444;
+      --accent-pine: #10b981;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 75% 15%, #1d3f6e 0%, var(--bg-night-mid) 45%, var(--bg-night-top) 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-festive {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+    }
+
+    /* Cuerda de luces navideñas superior */
+    .light-wire {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 54px;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+    }
+
+    .bulb-group {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 12px;
+    }
+
+    .bulb {
+      position: relative;
+      width: 14px;
+      height: 22px;
+      border-radius: 50% 50% 45% 45%;
+      margin-top: 8px;
+      transform-origin: top center;
+      animation: swing 3.2s ease-in-out infinite;
+    }
+
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 4px;
+      width: 6px;
+      height: 7px;
+      background: #334155;
+      border-radius: 2px;
+    }
+
+    .bulb::after {
+      content: '';
+      position: absolute;
+      top: -12px;
+      left: -45%;
+      width: 190%;
+      height: 12px;
+      border-bottom: 2px solid rgba(148, 163, 184, 0.35);
+      border-radius: 50%;
+    }
+
+    .bulb-red {
+      background: #f87171;
+      box-shadow: 0 0 14px rgba(248, 113, 113, 0.9), 0 0 28px rgba(239, 68, 68, 0.5);
+      animation: glow-red 1.8s ease-in-out infinite alternate, swing 3.4s ease-in-out infinite;
+    }
+
+    .bulb-gold {
+      background: #fde047;
+      box-shadow: 0 0 14px rgba(253, 224, 71, 0.95), 0 0 28px rgba(250, 204, 21, 0.55);
+      animation: glow-gold 2.1s ease-in-out infinite alternate, swing 2.9s ease-in-out infinite;
+    }
+
+    .bulb-green {
+      background: #34d399;
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.9), 0 0 28px rgba(16, 185, 129, 0.5);
+      animation: glow-green 1.6s ease-in-out infinite alternate, swing 3.6s ease-in-out infinite;
+    }
+
+    .bulb-blue {
+      background: #38bdf8;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.9), 0 0 28px rgba(14, 165, 233, 0.5);
+      animation: glow-blue 2.3s ease-in-out infinite alternate, swing 3.1s ease-in-out infinite;
+    }
+
+    @keyframes glow-red {
+      0% { opacity: 0.45; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    @keyframes glow-gold {
+      0% { opacity: 0.5; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    @keyframes glow-green {
+      0% { opacity: 0.45; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1.05); }
+    }
+
+    @keyframes glow-blue {
+      0% { opacity: 0.45; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    @keyframes swing {
+      0%, 100% { rotate: -3deg; }
+      50% { rotate: 3deg; }
+    }
+
+    /* Animación del trineo volando por el cielo */
+    .sleigh-stage {
+      position: relative;
+      width: 100%;
+      height: 150px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .sleigh-runner {
+      position: absolute;
+      top: 16px;
+      left: -340px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      will-change: transform;
+      animation: fly-across 16s linear infinite;
+      filter: drop-shadow(0 8px 18px rgba(251, 191, 36, 0.25));
+    }
+
+    .sleigh-runner.fast-mode {
+      animation-duration: 7s;
+    }
+
+    .sleigh-bob {
+      animation: sleigh-bounce 2.2s ease-in-out infinite;
+    }
+
+    @keyframes fly-across {
+      0% {
+        transform: translateX(0) translateY(8px);
+      }
+      25% {
+        transform: translateX(28vw) translateY(-10px);
+      }
+      50% {
+        transform: translateX(55vw) translateY(6px);
+      }
+      75% {
+        transform: translateX(82vw) translateY(-12px);
+      }
+      100% {
+        transform: translateX(calc(100vw + 380px)) translateY(4px);
+      }
+    }
+
+    @keyframes sleigh-bounce {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+
+    /* Tarjetas con efecto cristal invernal */
+    .glass-card {
+      background: rgba(15, 29, 53, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .countdown-box {
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.09), rgba(15, 23, 42, 0.72));
+      border: 1px solid rgba(251, 191, 36, 0.24);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .countdown-box:hover {
+      transform: translateY(-4px);
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+
+    /* Adornos colgantes decorativos */
+    .ornament-swing {
+      transform-origin: top center;
+      animation: gentle-pendulum 4.2s ease-in-out infinite;
+    }
+
+    @keyframes gentle-pendulum {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    /* Paisaje nevado inferior */
+    .snow-hills {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Canvas de nieve */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Control de rango personalizado */
+    input[type="range"].festive-slider {
+      accent-color: #fbbf24;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="relative selection:bg-amber-400 selection:text-slate-950">
+
+  <!-- Canvas de nieve cayendo en tiempo real -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- Guirnalda de luces navideñas superiores -->
+  <header class="light-wire" aria-hidden="true">
+    <div id="lightsContainer" class="bulb-group"></div>
+  </header>
+
+  <!-- Contenedor principal -->
+  <main class="relative z-30 max-w-5xl mx-auto px-4 sm:px-6 pt-16 pb-28 flex flex-col items-center">
+
+    <!-- Barra superior de controles festivos (música, nieve, simulación de llegada) -->
+    <section aria-label="Controles festivos" class="w-full flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-900/70 border border-amber-300/25 text-xs sm:text-sm text-amber-200 backdrop-blur-md">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span>Polo Norte en vivo • Rumbo al 25 de diciembre</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <!-- Botón de música navideña -->
+        <button
+          id="musicToggleBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full font-semibold text-sm bg-gradient-to-r from-red-600 to-rose-500 hover:from-red-500 hover:to-rose-400 text-white shadow-lg shadow-red-950/50 border border-red-300/30 transition active:scale-95"
+        >
+          <span id="musicIcon" aria-hidden="true">🎵</span>
+          <span id="musicLabel">Activar Villancicos</span>
+        </button>
+
+        <!-- Selector de melodía -->
+        <select
+          id="songSelect"
+          aria-label="Seleccionar villancico"
+          class="px-3 py-2.5 rounded-full text-xs sm:text-sm bg-slate-900/80 hover:bg-slate-800 text-slate-100 border border-white/15 focus:outline-none focus:border-amber-400 transition"
+        >
+          <option value="jingle">Jingle Bells</option>
+          <option value="silent">Noche de Paz</option>
+          <option value="wish">Feliz Navidad</option>
+        </select>
+
+        <!-- Volumen -->
+        <div class="hidden sm:flex items-center gap-2 px-3 py-2 rounded-full bg-slate-900/75 border border-white/15 text-xs text-slate-300">
+          <span aria-hidden="true">🔊</span>
+          <input
+            id="volumeSlider"
+            type="range"
+            min="0"
+            max="100"
+            value="35"
+            aria-label="Volumen de la música"
+            class="festive-slider w-20"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Cielo animado con Papá Noel y su trineo -->
+    <section aria-label="Papá Noel volando en su trineo" class="w-full glass-card rounded-3xl p-3 sm:p-4 mb-7 relative overflow-hidden">
+      <!-- Luna brillante y estrellas -->
+      <div class="absolute top-4 right-8 w-14 h-14 rounded-full bg-amber-100 shadow-[0_0_35px_rgba(253,230,138,0.65)] pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute top-6 left-10 text-amber-200/80 text-sm pointer-events-none select-none" aria-hidden="true">✦</div>
+      <div class="absolute top-14 left-1/3 text-amber-100/70 text-xs pointer-events-none select-none" aria-hidden="true">✧</div>
+      <div class="absolute bottom-4 left-12 text-amber-200/75 text-sm pointer-events-none select-none" aria-hidden="true">✦</div>
+
+      <div class="sleigh-stage">
+        <div id="sleighRunner" class="sleigh-runner">
+          <div class="sleigh-bob flex items-center gap-1">
+            <!-- Ilustración SVG de Reno + Trineo + Papá Noel -->
+            <svg width="260" height="105" viewBox="0 0 260 105" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Papá Noel en su trineo tirado por un reno">
+              <!-- Estela mágica dorada -->
+              <path d="M12 78 Q 42 70, 68 79" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 6" opacity="0.85"/>
+              <circle cx="8" cy="72" r="2.5" fill="#FDE047"/>
+              <circle cx="24" cy="84" r="2" fill="#FBBF24"/>
+              <circle cx="44" cy="66" r="2.2" fill="#FEF08A"/>
+
+              <!-- Patines del trineo -->
+              <path d="M36 82 H112 C121 82 127 76 128 68" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M52 72 V82 M96 72 V82" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- Cuerpo del trineo rojo -->
+              <path d="M40 46 L48 72 H112 C122 72 128 63 126 52 L120 52 L114 66 H56 L49 46 Z" fill="#DC2626"/>
+              <path d="M40 46 H53 L58 65 H114 L118 53 L125 53 C127 63 121 71 111 71 H48 Z" fill="#EF4444"/>
+              <path d="M48 64 H114" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round"/>
+
+              <!-- Regalos dentro del trineo -->
+              <rect x="58" y="42" width="18" height="18" rx="3" fill="#10B981"/>
+              <path d="M67 42 V60 M58 51 H76" stroke="#FDE047" stroke-width="2.2"/>
+              <rect x="78" y="46" width="15" height="14" rx="2.5" fill="#38BDF8"/>
+              <path d="M85.5 46 V60 M78 53 H93" stroke="#F43F5E" stroke-width="2"/>
+
+              <!-- Papá Noel -->
+              <g id="santaCharacter">
+                <!-- Cuerpo abrigo rojo -->
+                <ellipse cx="101" cy="48" rx="12" ry="13" fill="#DC2626"/>
+                <!-- Cinturón -->
+                <rect x="90" y="49" width="22" height="4" rx="1" fill="#1E293B"/>
+                <rect x="98" y="48.5" width="6" height="5" rx="1" stroke="#FBBF24" stroke-width="1.5"/>
+                <!-- Cabeza -->
+                <circle cx="102" cy="30" r="8.5" fill="#FDBA74"/>
+                <!-- Barba blanca -->
+                <path d="M94 31 C93 40, 108 42, 110 33 C106 35, 99 35, 94 31 Z" fill="#F8FAFC"/>
+                <!-- Bigote -->
+                <path d="M98 32 Q 102 30, 106 32" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Mejilla y ojo -->
+                <circle cx="105" cy="29" r="1.4" fill="#0F172A"/>
+                <circle cx="103" cy="31.5" r="2" fill="#FB7185" opacity="0.65"/>
+                <!-- Gorro navideño -->
+                <path d="M93 26 C95 14, 110 12, 118 20" stroke="#DC2626" stroke-width="7" stroke-linecap="round"/>
+                <rect x="92" y="23" width="19" height="5" rx="2.5" fill="#F8FAFC"/>
+                <circle cx="119" cy="21" r="4" fill="#F8FAFC"/>
+              </g>
+
+              <!-- Rienda hacia el reno -->
+              <path d="M112 43 Q 145 48, 178 44" stroke="#FDE047" stroke-width="1.8" stroke-dasharray="3 2"/>
+
+              <!-- Reno de nariz roja (Rudolph) -->
+              <g id="reindeerCharacter">
+                <!-- Patas en movimiento -->
+                <path d="M184 56 L176 70 L170 68" stroke="#92400E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M190 56 L198 70 L204 68" stroke="#78350F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M206 53 L216 65 L222 63" stroke="#92400E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Cola -->
+                <circle cx="176" cy="44" r="3.5" fill="#FEF3C7"/>
+                <!-- Cuerpo marrón -->
+                <ellipse cx="195" cy="47" rx="18" ry="10.5" fill="#B45309"/>
+                <!-- Cuello y cabeza -->
+                <path d="M209 42 L222 28 L233 32 L224 45 Z" fill="#B45309"/>
+                <!-- Hocico -->
+                <ellipse cx="232" cy="32" rx="6.5" ry="4.5" fill="#D97706"/>
+                <!-- Nariz roja brillante -->
+                <circle cx="238" cy="31.5" r="3.6" fill="#EF4444"/>
+                <circle cx="237" cy="30.3" r="1.2" fill="#FCA5A5"/>
+                <!-- Ojo -->
+                <circle cx="226" cy="28" r="1.5" fill="#0F172A"/>
+                <!-- Astas -->
+                <path d="M219 27 L215 15 M217 20 L211 18 M218 17 L221 13" stroke="#FDE68A" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M224 27 L226 14 M225 19 L231 16 M225 16 L223 12" stroke="#FDE68A" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- Collar con cascabel -->
+                <path d="M207 41 Q 214 44, 218 39" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="213" cy="43.5" r="3" fill="#FBBF24"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-1 text-xs text-slate-300/90 border-t border-white/10">
+        <span id="sleighStatusText">✨ Papá Noel preparando los regalos y ajustando las riendas...</span>
+        <button
+          id="boostSleighBtn"
+          type="button"
+          class="text-amber-300 hover:text-amber-200 font-medium underline underline-offset-4 transition"
+        >
+          Acelerar trineo
+        </button>
+      </div>
+    </section>
+
+    <!-- Tarjeta principal del contador -->
+    <section aria-labelledby="mainHeading" class="w-full glass-card rounded-3xl p-6 sm:p-10 text-center relative">
+      <!-- Adornos esféricos colgantes en esquinas superiores -->
+      <div class="hidden sm:flex items-start justify-between px-6 -mt-12 mb-4 pointer-events-none select-none" aria-hidden="true">
+        <div class="ornament-swing flex flex-col items-center">
+          <span class="w-0.5 h-8 bg-amber-200/60"></span>
+          <span class="w-8 h-8 rounded-full bg-gradient-to-br from-red-400 via-red-600 to-red-900 border border-amber-200/40 shadow-lg flex items-center justify-center text-xs">❄️</span>
+        </div>
+        <div class="ornament-swing flex flex-col items-center" style="animation-delay: -1.6s;">
+          <span class="w-0.5 h-10 bg-amber-200/60"></span>
+          <span class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-200 via-amber-400 to-amber-700 border border-white/40 shadow-lg flex items-center justify-center text-xs text-slate-900 font-bold">★</span>
+        </div>
+        <div class="ornament-swing flex flex-col items-center" style="animation-delay: -2.8s;">
+          <span class="w-0.5 h-8 bg-amber-200/60"></span>
+          <span class="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 via-emerald-600 to-emerald-900 border border-amber-200/40 shadow-lg flex items-center justify-center text-xs">🎄</span>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-amber-300 font-semibold mb-2">
+        🎄 Cuenta Regresiva Oficial • Navidad 🎄
+      </p>
+
+      <h1 id="mainHeading" class="font-festive text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-3">
+        ¿Cuánto falta para que llegue <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-red-400">Papá Noel</span>?
+      </h1>
+
+      <p id="targetDateCaption" class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-8">
+        Calculando el tiempo restante hasta la medianoche del 25 de diciembre...
+      </p>
+
+      <!-- Cajas de DÍAS, HORAS y MINUTOS -->
+      <div id="countdownGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-3xl mx-auto mb-6">
+        <!-- Días -->
+        <div class="countdown-box rounded-2xl p-6 sm:p-7 flex flex-col items-center justify-center">
+          <span id="daysValue" class="font-festive text-5xl sm:text-7xl font-bold text-amber-300 tabular-nums leading-none">
+            00
+          </span>
+          <span class="mt-3 text-xs sm:text-sm uppercase tracking-[0.2em] text-slate-200 font-semibold">
+            Días
+          </span>
+        </div>
+
+        <!-- Horas -->
+        <div class="countdown-box rounded-2xl p-6 sm:p-7 flex flex-col items-center justify-center">
+          <span id="hoursValue" class="font-festive text-5xl sm:text-7xl font-bold text-rose-300 tabular-nums leading-none">
+            00
+          </span>
+          <span class="mt-3 text-xs sm:text-sm uppercase tracking-[0.2em] text-slate-200 font-semibold">
+            Horas
+          </span>
+        </div>
+
+        <!-- Minutos -->
+        <div class="countdown-box rounded-2xl p-6 sm:p-7 flex flex-col items-center justify-center">
+          <span id="minutesValue" class="font-festive text-5xl sm:text-7xl font-bold text-emerald-300 tabular-nums leading-none">
+            00
+          </span>
+          <span class="mt-3 text-xs sm:text-sm uppercase tracking-[0.2em] text-slate-200 font-semibold">
+            Minutos
+          </span>
+        </div>
+      </div>
+
+      <!-- Indicador secundario de segundos y mensaje festivo -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm text-slate-300 mb-6">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10">
+          <span>⏱️</span>
+          <span>Precisión en vivo: <strong id="secondsInline" class="text-amber-200 tabular-nums">00</strong> seg</span>
+        </span>
+        <span id="festiveMessage" class="text-amber-200/95 font-medium">
+          ¡Prepará las galletitas y la leche!
+        </span>
+      </div>
+
+      <!-- Banner especial cuando llega Papá Noel (activo automáticamente o al probar llegada) -->
+      <div id="arrivalBanner" class="hidden max-w-2xl mx-auto mb-6 p-5 rounded-2xl bg-gradient-to-r from-red-600/35 via-amber-500/25 to-emerald-600/35 border border-amber-300/50">
+        <p class="font-festive text-2xl sm:text-3xl font-bold text-amber-200 mb-1">
+          🎅 ¡Ho, Ho, Ho! ¡Papá Noel ya está aquí! 🎁
+        </p>
+        <p class="text-sm text-slate-100">
+          ¡Feliz Navidad! El trineo ha aterrizado con regalos y mucha alegría navideña.
+        </p>
+      </div>
+
+      <!-- Botón para previsualizar la llegada o volver a la cuenta real -->
+      <div class="pt-2 border-t border-white/10 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400">
+        <button
+          id="previewArrivalBtn"
+          type="button"
+          class="px-3.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-amber-200 border border-amber-300/20 transition"
+        >
+          Simular llegada de Papá Noel
+        </button>
+        <span id="syncStatusText">Sincronizado con tu hora local</span>
+      </div>
+    </section>
+
+    <!-- Sección de adornos y detalles navideños -->
+    <section aria-label="Decoración navideña" class="w-full grid grid-cols-1 md:grid-cols-3 gap-4 mt-7">
+      <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+        <div class="text-4xl select-none" aria-hidden="true">🎄</div>
+        <div>
+          <h2 class="font-festive text-lg font-semibold text-white">Árbol Iluminado</h2>
+          <p class="text-xs sm:text-sm text-slate-300">Esferas brillantes, estrella dorada y luces cálidas de invierno.</p>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+        <div class="text-4xl select-none" aria-hidden="true">❄️</div>
+        <div>
+          <h2 class="font-festive text-lg font-semibold text-white">Nevada Constante</h2>
+          <p class="text-xs sm:text-sm text-slate-300">Copos suaves flotando sobre el cielo nocturno en tiempo real.</p>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+        <div class="text-4xl select-none" aria-hidden="true">🎶</div>
+        <div>
+          <h2 class="font-festive text-lg font-semibold text-white">Villancicos en Vivo</h2>
+          <p class="text-xs sm:text-sm text-slate-300">Melodías navideñas generadas con Web Audio sin archivos externos.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Paisaje inferior con colinas nevadas y pinos -->
+  <div class="snow-hills" aria-hidden="true">
+    <svg viewBox="0 0 1440 160" preserveAspectRatio="none" class="w-full h-full">
+      <!-- Pinos de fondo -->
+      <path d="M90 110 L115 62 L140 110 Z M95 92 L115 50 L135 92 Z" fill="#064e3b" opacity="0.8"/>
+      <path d="M180 115 L202 72 L224 115 Z" fill="#065f46" opacity="0.75"/>
+      <path d="M1220 112 L1246 60 L1272 112 Z M1225 90 L1246 46 L1267 90 Z" fill="#064e3b" opacity="0.8"/>
+      <path d="M1310 116 L1332 76 L1354 116 Z" fill="#065f46" opacity="0.75"/>
+
+      <!-- Colina nevada trasera -->
+      <path d="M0 115 Q 360 65, 760 110 T 1440 95 L1440 160 L0 160 Z" fill="#cbd5e1" opacity="0.7"/>
+      <!-- Colina nevada frontal -->
+      <path d="M0 128 Q 420 90, 880 126 T 1440 112 L1440 160 L0 160 Z" fill="#f1f5f9"/>
+    </svg>
+  </div>
+
+  <script>
+    /**
+     * 1. GUIRNALDA DE LUCES NAVIDEÑAS
+     * Genera bombillas de colores parpadeantes adaptadas al ancho de pantalla.
+     */
+    (function initChristmasLights() {
+      const container = document.getElementById('lightsContainer');
+      if (!container) return;
+
+      const colors = ['bulb-red', 'bulb-gold', 'bulb-green', 'bulb-blue'];
+
+      function renderBulbs() {
+        const count = Math.max(8, Math.min(28, Math.floor(window.innerWidth / 58)));
+        container.innerHTML = '';
+
+        for (let i = 0; i < count; i++) {
+          const bulb = document.createElement('span');
+          const colorClass = colors[i % colors.length];
+          bulb.className = `bulb ${colorClass}`;
+          bulb.style.animationDelay = `${(i * 0.17).toFixed(2)}s, ${(i * 0.23).toFixed(2)}s`;
+          container.appendChild(bulb);
+        }
+      }
+
+      renderBulbs();
+      window.addEventListener('resize', renderBulbs);
+    })();
+
+    /**
+     * 2. NIEVE CAYENDO CON CANVAS RESPONSIVO
+     * Dibuja copos con diferentes tamaños, velocidades y leve balanceo horizontal.
+     */
+    (function initSnowfall() {
+      const canvas = document.getElementById('snowCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      let flakes = [];
+
+      function createFlake(randomY = true) {
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -12,
+          radius: 1.5 + Math.random() * 3.5,
+          speedY: 0.7 + Math.random() * 1.6,
+          drift: 0.4 + Math.random() * 1.1,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.45 + Math.random() * 0.55
+        };
+      }
+
+      function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const targetCount = Math.max(45, Math.min(140, Math.floor((width * height) / 11000)));
+
+        if (flakes.length === 0) {
+          flakes = Array.from({ length: targetCount }, () => createFlake(true));
+        } else if (flakes.length < targetCount) {
+          while (flakes.length < targetCount) flakes.push(createFlake(true));
+        } else if (flakes.length > targetCount) {
+          flakes = flakes.slice(0, targetCount);
+        }
+      }
+
+      let tick = 0;
+      function drawSnow() {
+        ctx.clearRect(0, 0, width, height);
+        tick += 0.015;
+
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.y += f.speedY;
+          f.x += Math.sin(tick + f.phase) * f.drift * 0.45;
+
+          if (f.y > height + 10) {
+            flakes[i] = createFlake(false);
+            continue;
+          }
+          if (f.x > width + 10) f.x = -10;
+          if (f.x < -10) f.x = width + 10;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha.toFixed(2)})`;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(drawSnow);
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('load', () => requestAnimationFrame(drawSnow));
+      requestAnimationFrame(drawSnow);
+    })();
+
+    /**
+     * 3. CONTADOR REGRESIVO EN VIVO (DÍAS, HORAS Y MINUTOS)
+     * Apunta a la próxima medianoche del 25 de diciembre (00:00:00).
+     * Si ya pasó el 25 de diciembre este año, apunta al 25 de diciembre del año siguiente.
+     */
+    (function initCountdown() {
+      const daysEl = document.getElementById('daysValue');
+      const hoursEl = document.getElementById('hoursValue');
+      const minutesEl = document.getElementById('minutesValue');
+      const secondsInlineEl = document.getElementById('secondsInline');
+      const targetCaptionEl = document.getElementById('targetDateCaption');
+      const festiveMessageEl = document.getElementById('festiveMessage');
+      const arrivalBannerEl = document.getElementById('arrivalBanner');
+      const previewBtn = document.getElementById('previewArrivalBtn');
+      const sleighRunner = document.getElementById('sleighRunner');
+      const sleighStatusText = document.getElementById('sleighStatusText');
+      const boostSleighBtn = document.getElementById('boostSleighBtn');
+
+      let simulatedArrival = false;
+      let fastSleigh = false;
+
+      function getNextChristmasTarget(now) {
+        const year = now.getFullYear();
+        // Navidad: 25 de diciembre a las 00:00:00 hora local
+        const candidate = new Date(year, 11, 25, 0, 0, 0, 0);
+        if (now.getTime() >= candidate.getTime()) {
+          return new Date(year + 1, 11, 25, 0, 0, 0, 0);
+        }
+        return candidate;
+      }
+
+      function pad2(num) {
+        return String(Math.max(0, Math.floor(num))).padStart(2, '0');
+      }
+
+      function updateCountdown() {
+        const now = new Date();
+        const target = getNextChristmasTarget(now);
+
+        const formattedTarget = target.toLocaleDateString('es-ES', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+
+        if (targetCaptionEl) {
+          targetCaptionEl.textContent = `Tiempo restante hasta la llegada de Papá Noel el ${formattedTarget} a las 00:00.`;
+        }
+
+        const diffMs = target.getTime() - now.getTime();
+        const isArrived = simulatedArrival || diffMs <= 0;
+
+        if (isArrived) {
+          daysEl.textContent = '00';
+          hoursEl.textContent = '00';
+          minutesEl.textContent = '00';
+          secondsInlineEl.textContent = '00';
+          arrivalBannerEl.classList.remove('hidden');
+          festiveMessageEl.textContent = '🎅 ¡Papá Noel llegó con su trineo cargado de regalos!';
+          if (sleighStatusText) {
+            sleighStatusText.textContent = '🎅 ¡Papá Noel sobrevolando los techos repartiendo regalos!';
+          }
+          return;
+        }
+
+        arrivalBannerEl.classList.add('hidden');
+
+        const totalSeconds = Math.floor(diffMs / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        daysEl.textContent = pad2(days);
+        hoursEl.textContent = pad2(hours);
+        minutesEl.textContent = pad2(minutes);
+        secondsInlineEl.textContent = pad2(seconds);
+
+        if (days === 0 && hours < 12) {
+          festiveMessageEl.textContent = '✨ ¡Falta muy poco! Los renos ya están listos para despegar.';
+        } else if (days <= 7) {
+          festiveMessageEl.textContent = '🎁 ¡Últimos días! Los elfos terminan de envolver los regalos.';
+        } else {
+          festiveMessageEl.textContent = '🎄 ¡Prepará las galletitas, la leche y el arbolito!';
+        }
+      }
+
+      previewBtn?.addEventListener('click', () => {
+        simulatedArrival = !simulatedArrival;
+        previewBtn.textContent = simulatedArrival
+          ? 'Volver a cuenta regresiva real'
+          : 'Simular llegada de Papá Noel';
+        updateCountdown();
+      });
+
+      boostSleighBtn?.addEventListener('click', () => {
+        fastSleigh = !fastSleigh;
+        if (sleighRunner) {
+          sleighRunner.classList.toggle('fast-mode', fastSleigh);
+        }
+        boostSleighBtn.textContent = fastSleigh ? 'Velocidad normal' : 'Acelerar trineo';
+        if (sleighStatusText && !simulatedArrival) {
+          sleighStatusText.textContent = fastSleigh
+            ? '⚡ ¡Turborenas activados! Cruzando el cielo a toda velocidad.'
+            : '✨ Papá Noel preparando los regalos y ajustando las riendas...';
+        }
+      });
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+
+    /**
+     * 4. MÚSICA NAVIDEÑA SINTETIZADA (WEB AUDIO API)
+     * Genera melodías navideñas suaves sin depender de archivos MP3 externos.
+     */
+    (function initChristmasMusic() {
+      const toggleBtn = document.getElementById('musicToggleBtn');
+      const musicIcon = document.getElementById('musicIcon');
+      const musicLabel = document.getElementById('musicLabel');
+      const songSelect = document.getElementById('songSelect');
+      const volumeSlider = document.getElementById('volumeSlider');
+
+      // Frecuencias en Hz
+      const N = {
+        C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392.00, A4: 440.00, Bb4: 466.16, B4: 493.88,
+        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00,
+        REST: 0
+      };
+
+      // Cada nota: [frecuencia, duración en pulsos]
+      const SONGS = {
+        jingle: {
+          tempoMs: 260,
+          notes: [
+            [N.E5, 1], [N.E5, 1], [N.E5, 2],
+            [N.E5, 1], [N.E5, 1], [N.E5, 2],
+            [N.E5, 1], [N.G5, 1], [N.C5, 1.5], [N.D5, 0.5],
+            [N.E5, 4],
+            [N.F5, 1], [N.F5, 1], [N.F5, 1.5], [N.F5, 0.5],
+            [N.F5, 1], [N.E5, 1], [N.E5, 1], [N.E5, 0.5], [N.E5, 0.5],
+            [N.E5, 1], [N.D5, 1], [N.D5, 1], [N.E5, 1],
+            [N.D5, 2], [N.G5, 2]
+          ]
+        },
+        silent: {
+          tempoMs: 420,
+          notes: [
+            [N.G4, 1.5], [N.A4, 0.5], [N.G4, 1],
+            [N.E4, 3],
+            [N.G4, 1.5], [N.A4, 0.5], [N.G4, 1],
+            [N.E4, 3],
+            [N.D5, 2], [N.D5, 1],
+            [N.B4, 3],
+            [N.C5, 2], [N.C5, 1],
+            [N.G4, 3]
+          ]
+        },
+        wish: {
+          tempoMs: 270,
+          notes: [
+            [N.C5, 1], [N.F5, 1], [N.F5, 0.5], [N.G5, 0.5], [N.F5, 0.5], [N.E5, 0.5],
+            [N.D5, 1], [N.D5, 1], [N.D5, 1],
+            [N.G5, 1], [N.G5, 0.5], [N.A5, 0.5], [N.G5, 0.5], [N.F5, 0.5],
+            [N.E5, 1], [N.C5, 1], [N.C5, 1],
+            [N.A5, 1], [N.A5, 0.5], [N.Bb5 || N.A5, 0.5], [N.A5, 0.5], [N.G5, 0.5],
+            [N.F5, 1], [N.D5, 1], [N.C5, 0.5], [N.C5, 0.5],
+            [N.D5, 1], [N.G5, 1], [N.E5, 1],
+            [N.F5, 2], [N.REST, 1]
+          ]
+        }
+      };
+
+      let audioCtx = null;
+      let isPlaying = false;
+      let noteIndex = 0;
+      let timerId = null;
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return null;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function getGainLevel() {
+        const sliderVal = volumeSlider ? Number(volumeSlider.value) : 35;
+        return Math.max(0.001, (sliderVal / 100) * 0.16);
+      }
+
+      function playTone(freq, durationSec) {
+        if (!freq || freq <= 0) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const subOsc = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          // Mezcla suave tipo caja musical / campana navideña
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+
+          subOsc.type = 'sine';
+          subOsc.frequency.setValueAtTime(freq * 2, now);
+
+          const subGain = ctx.createGain();
+          subGain.gain.setValueAtTime(0.18, now);
+
+          const peak = getGainLevel();
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(peak, now + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.08, durationSec * 0.92));
+
+          osc.connect(gain);
+          subOsc.connect(subGain);
+          subGain.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(now);
+          subOsc.start(now);
+          osc.stop(now + durationSec);
+          subOsc.stop(now + durationSec);
+        } catch (err) {
+          console.error('Error al reproducir nota navideña:', err);
+        }
+      }
+
+      function scheduleNextNote() {
+        if (!isPlaying) return;
+
+        const songKey = songSelect?.value || 'jingle';
+        const song = SONGS[songKey] || SONGS.jingle;
+        const [freq, beats] = song.notes[noteIndex % song.notes.length];
+        const stepMs = beats * song.tempoMs;
+
+        playTone(freq, stepMs / 1000);
+
+        noteIndex = (noteIndex + 1) % song.notes.length;
+        timerId = setTimeout(scheduleNextNote, stepMs);
+      }
+
+      function startMusic() {
+        ensureAudioContext();
+        isPlaying = true;
+        noteIndex = 0;
+        if (musicIcon) musicIcon.textContent = '🎶';
+        if (musicLabel) musicLabel.textContent = 'Pausar Villancicos';
+        clearTimeout(timerId);
+        scheduleNextNote();
+      }
+
+      function stopMusic() {
+        isPlaying = false;
+        clearTimeout(timerId);
+        if (musicIcon) musicIcon.textContent = '🎵';
+        if (musicLabel) musicLabel.textContent = 'Activar Villancicos';
+      }
+
+      toggleBtn?.addEventListener('click', () => {
+        if (isPlaying) {
+          stopMusic();
+        } else {
+          startMusic();
+        }
+      });
+
+      songSelect?.addEventListener('change', () => {
+        noteIndex = 0;
+        if (isPlaying) {
+          clearTimeout(timerId);
+          scheduleNextNote();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

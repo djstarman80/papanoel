@@ -145,20 +145,43 @@
     .sleigh-stage {
       position: relative;
       width: 100%;
-      height: 175px;
+      height: 145px;
       overflow: hidden;
       pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .sleigh-stage {
+        height: 175px;
+      }
     }
 
     .sleigh-runner {
       position: absolute;
       top: 12px;
-      left: -460px;
+      left: -340px;
       display: flex;
       align-items: center;
       will-change: transform;
       animation: fly-across 17s linear infinite;
       filter: drop-shadow(0 10px 22px rgba(251, 191, 36, 0.24));
+    }
+
+    @media (min-width: 640px) {
+      .sleigh-runner {
+        left: -460px;
+      }
+    }
+
+    .sleigh-runner svg {
+      width: 290px;
+      height: auto;
+    }
+
+    @media (min-width: 640px) {
+      .sleigh-runner svg {
+        width: 430px;
+      }
     }
 
     .sleigh-runner.fast-mode {
@@ -335,11 +358,30 @@
     /* Estilos específicos de Leaflet y marcadores del mapa */
     #santaWorldMap {
       width: 100%;
-      height: 410px;
+      height: 360px;
       border-radius: 1.25rem;
       z-index: 15;
       background: #061428;
       position: relative;
+    }
+
+    @media (min-width: 640px) {
+      #santaWorldMap {
+        height: 430px;
+      }
+    }
+
+    .leaflet-container {
+      font-family: 'Inter', sans-serif;
+      background: #061428 !important;
+      touch-action: manipulation;
+    }
+
+    .leaflet-control-zoom a {
+      width: 34px !important;
+      height: 34px !important;
+      line-height: 34px !important;
+      font-size: 16px !important;
     }
 
     @media (max-width: 640px) {
@@ -351,6 +393,10 @@
     .leaflet-container {
       font-family: 'Inter', sans-serif;
       background: #061428 !important;
+    }
+
+    .leaflet-control-attribution {
+      display: none !important;
     }
 
     .leaflet-popup-content-wrapper,
@@ -1099,21 +1145,24 @@
       let flakes = [];
 
       function getModeConfig() {
+        const isMobile = window.innerWidth < 640;
+        const mobileScale = isMobile ? 0.55 : 1;
+
         if (!FestiveFX.enabled) {
           return { count: 0, speedMult: 0, wind: 0, sizeMult: 1 };
         }
         if (FestiveFX.burstFrames > 0) {
           FestiveFX.burstFrames -= 1;
-          return { count: 165, speedMult: 1.9, wind: 1.8, sizeMult: 1.25 };
+          return { count: Math.round(165 * mobileScale), speedMult: 1.9, wind: 1.8, sizeMult: 1.15 };
         }
         switch (FestiveFX.mode) {
           case 'light':
-            return { count: 42, speedMult: 0.72, wind: 0.25, sizeMult: 0.9 };
+            return { count: Math.round(42 * mobileScale), speedMult: 0.72, wind: 0.25, sizeMult: 0.9 };
           case 'blizzard':
-            return { count: 185, speedMult: 2.15, wind: 2.9, sizeMult: 1.15 };
+            return { count: Math.round(185 * mobileScale), speedMult: 2.15, wind: 2.9, sizeMult: 1.05 };
           case 'heavy':
           default:
-            return { count: 105, speedMult: 1.15, wind: 0.65, sizeMult: 1.05 };
+            return { count: Math.round(105 * mobileScale), speedMult: 1.15, wind: 0.65, sizeMult: 1.0 };
         }
       }
 
@@ -1492,12 +1541,13 @@
           [-68.0, -35.0], [-63.5, -57.0]
         ]
       ];
-
+      const isMobileMap = window.innerWidth < 640;
       const map = L.map('santaWorldMap', {
         worldCopyJump: false,
-        minZoom: 2,
-        maxZoom: 7
-      }).setView([22, 12], 2);
+        attributionControl: false,
+        minZoom: isMobileMap ? 1 : 2,
+        maxZoom: 6
+      }).setView([18, 10], isMobileMap ? 1 : 2);
 
       // Capa base personalizada L.GridLayer: océanos nocturnos, cuadrícula y continentes vectoriales sin red externa
       const VectorWorldGridLayer = L.GridLayer.extend({
@@ -1603,9 +1653,15 @@
       });
       vectorGridLayer.addTo(map);
 
-      window.addEventListener('resize', () => {
+      function syncMapViewport() {
         map.invalidateSize();
-      });
+        if (window.innerWidth < 640 && map.getZoom() > 2) {
+          map.setZoom(2, { animate: false });
+        }
+      }
+
+      window.addEventListener('resize', syncMapViewport);
+      setTimeout(syncMapViewport, 120);
 
       WAYPOINTS.forEach((wp, index) => {
         const isSpecial = wp.name === 'Montevideo' || index === 0 || index === 1;
@@ -1819,7 +1875,8 @@
       });
 
       centerSantaBtn?.addEventListener('click', () => {
-        map.setView(currentSantaLatLng, Math.max(map.getZoom(), 3), { animate: true });
+        const targetZoom = window.innerWidth < 640 ? 2 : Math.max(map.getZoom(), 3);
+        map.setView(currentSantaLatLng, targetZoom, { animate: true });
         santaMarker.openPopup();
         if (telemetryMapStatus) {
           telemetryMapStatus.textContent = 'Centrado en el trineo de Papá Noel';
@@ -1829,7 +1886,8 @@
       fitRouteBtn?.addEventListener('click', () => {
         const bounds = fullRoutePolyline.getBounds();
         if (bounds.isValid()) {
-          map.fitBounds(bounds.pad(0.12), { animate: true });
+          const padAmount = window.innerWidth < 640 ? 0.22 : 0.12;
+          map.fitBounds(bounds.pad(padAmount), { animate: true, maxZoom: window.innerWidth < 640 ? 2 : 4 });
         }
         if (telemetryMapStatus) {
           telemetryMapStatus.textContent = 'Vista global de toda la ruta';

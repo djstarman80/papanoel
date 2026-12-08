@@ -1096,6 +1096,7 @@
       routeProgress: 0,
       isPreDeparture: true,
       onSantaArrived: null,
+      onMontevideoReached: null,
       triggerBurst(frames = 90) {
         if (!this.enabled) return;
         this.burstFrames = Math.max(this.burstFrames, frames);
@@ -1734,6 +1735,7 @@
       let manualStopIndex = 0;
       let currentSantaLatLng = [WAYPOINTS[0].lat, WAYPOINTS[0].lng];
       let routeSpeedMultiplier = 1.0;
+      let montevideoAnnouncedInCycle = false;
 
       WAYPOINTS.forEach((wp, idx) => {
         const chip = document.createElement('button');
@@ -1771,6 +1773,20 @@
         const curLat = fromWp.lat + (toWp.lat - fromWp.lat) * segT;
         const curLng = fromWp.lng + (toWp.lng - fromWp.lng) * segT;
         currentSantaLatLng = [curLat, curLng];
+
+        const reachedMontevideo =
+          (segIdx === WAYPOINTS.length - 2 && segT >= 0.94) ||
+          (segIdx === WAYPOINTS.length - 1 && toWp.name === 'Montevideo');
+
+        if (isSimulatingFlight) {
+          if (reachedMontevideo && !montevideoAnnouncedInCycle) {
+            montevideoAnnouncedInCycle = true;
+            FestiveFX.triggerBurst(120);
+            FestiveFX.onMontevideoReached?.();
+          } else if (clamped < 0.5) {
+            montevideoAnnouncedInCycle = false;
+          }
+        }
 
         const traveledCoords = [];
         for (let i = 0; i <= segIdx; i++) {
@@ -1952,7 +1968,10 @@
 
         if (isSimulatingFlight) {
           simProgress += dtSec * 0.032 * routeSpeedMultiplier;
-          if (simProgress > 1) simProgress = 0;
+          if (simProgress > 1) {
+            simProgress = 0;
+            montevideoAnnouncedInCycle = false;
+          }
           renderRouteAtProgress(simProgress, false);
         } else if (trackMode === 'synced') {
           renderRouteAtProgress(FestiveFX.routeProgress, false);
@@ -2203,6 +2222,7 @@
       }
 
       FestiveFX.onSantaArrived = playHoHoHo;
+      FestiveFX.onMontevideoReached = playHoHoHo;
       hohoBtn?.addEventListener('click', playHoHoHo);
 
       function stepSong(delta = 0) {

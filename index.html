@@ -3,529 +3,146 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cuenta Regresiva Navideña — Llegada de Papá Noel</title>
+  <title>Ruta de Papá Noel desde el Polo Norte</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
   <style>
-    :root {
-      --bg-night-top: #061224;
-      --bg-night-mid: #0c2240;
-      --accent-gold: #fbbf24;
-    }
-
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 75% 15%, #1d3f6e 0%, var(--bg-night-mid) 45%, var(--bg-night-top) 100%);
+      background: radial-gradient(circle at 75% 15%, #1d3f6e 0%, #0c2240 45%, #061224 100%);
       color: #f8fafc;
       min-height: 100vh;
-      overflow-x: hidden;
     }
-
-    .font-festive {
-      font-family: 'Fredoka', 'Inter', sans-serif;
-    }
-
-    .light-wire {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 54px;
-      pointer-events: none;
-      z-index: 40;
-      overflow: hidden;
-    }
-
-    .bulb-group {
-      display: flex;
-      justify-content: space-around;
-      align-items: flex-start;
-      padding: 0 12px;
-    }
-
-    .bulb {
-      position: relative;
-      width: 14px;
-      height: 22px;
-      border-radius: 50% 50% 45% 45%;
-      margin-top: 8px;
-      transform-origin: top center;
-    }
-
-    .bulb::before {
-      content: '';
-      position: absolute;
-      top: -6px;
-      left: 4px;
-      width: 6px;
-      height: 7px;
-      background: #334155;
-      border-radius: 2px;
-    }
-
-    .bulb::after {
-      content: '';
-      position: absolute;
-      top: -12px;
-      left: -45%;
-      width: 190%;
-      height: 12px;
-      border-bottom: 2px solid rgba(148, 163, 184, 0.35);
-      border-radius: 50%;
-    }
-
-    .bulb-red {
-      background: #f87171;
-      box-shadow: 0 0 14px rgba(248, 113, 113, 0.9), 0 0 28px rgba(239, 68, 68, 0.5);
-      animation: glow-red 1.8s ease-in-out infinite alternate, swing 3.4s ease-in-out infinite;
-    }
-
-    .bulb-gold {
-      background: #fde047;
-      box-shadow: 0 0 14px rgba(253, 224, 71, 0.95), 0 0 28px rgba(250, 204, 21, 0.55);
-      animation: glow-gold 2.1s ease-in-out infinite alternate, swing 2.9s ease-in-out infinite;
-    }
-
-    .bulb-green {
-      background: #34d399;
-      box-shadow: 0 0 14px rgba(52, 211, 153, 0.9), 0 0 28px rgba(16, 185, 129, 0.5);
-      animation: glow-green 1.6s ease-in-out infinite alternate, swing 3.6s ease-in-out infinite;
-    }
-
-    .bulb-blue {
-      background: #38bdf8;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.9), 0 0 28px rgba(14, 165, 233, 0.5);
-      animation: glow-blue 2.3s ease-in-out infinite alternate, swing 3.1s ease-in-out infinite;
-    }
-
-    @keyframes glow-red { 0% { opacity: 0.45; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1.06); } }
-    @keyframes glow-gold { 0% { opacity: 0.5; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1.08); } }
-    @keyframes glow-green { 0% { opacity: 0.45; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1.05); } }
-    @keyframes glow-blue { 0% { opacity: 0.45; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1.06); } }
-    @keyframes swing { 0%, 100% { rotate: -3deg; } 50% { rotate: 3deg; } }
-
-    .sleigh-runner {
-      position: absolute;
-      top: 0;
-      left: 0;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      will-change: transform;
-      pointer-events: none;
-      filter: drop-shadow(0 8px 18px rgba(251, 191, 36, 0.38));
-    }
-
-    .sleigh-bob { animation: sleigh-bounce 2.2s ease-in-out infinite; }
-    @keyframes sleigh-bounce { 0%, 100% { transform: translateY(0px) rotate(-1.5deg); } 50% { transform: translateY(-7px) rotate(1.5deg); } }
-
-    .reindeer-leg-a { transform-origin: 184px 56px; animation: leg-gallop-a 0.42s ease-in-out infinite alternate; }
-    .reindeer-leg-b { transform-origin: 206px 53px; animation: leg-gallop-b 0.42s ease-in-out infinite alternate; }
-    @keyframes leg-gallop-a { 0% { transform: rotate(-12deg); } 100% { transform: rotate(14deg); } }
-    @keyframes leg-gallop-b { 0% { transform: rotate(12deg); } 100% { transform: rotate(-14deg); } }
-
-    .shooting-star {
-      position: fixed;
-      top: 68px;
-      left: 72%;
-      width: 90px;
-      height: 2px;
-      background: linear-gradient(90deg, rgba(254, 240, 138, 0.95), rgba(254, 240, 138, 0));
-      border-radius: 999px;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 25;
-      transform: rotate(-22deg);
-    }
-
-    .shooting-star.active { animation: meteor-streak 1.1s ease-out forwards; }
-    @keyframes meteor-streak {
-      0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-22deg) scaleX(0.5); }
-      20% { opacity: 1; }
-      100% { opacity: 0; transform: translate3d(-240px, 95px, 0) rotate(-22deg) scaleX(1.2); }
-    }
-
-    .hearth-glow { animation: hearth-flicker 2.4s ease-in-out infinite alternate; }
-    @keyframes hearth-flicker { 0% { opacity: 0.72; transform: scale(0.98); } 100% { opacity: 1; transform: scale(1.03); } }
-
-    .star-twinkle { transform-origin: center; animation: star-pulse 2.6s ease-in-out infinite; }
-    @keyframes star-pulse {
-      0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 8px rgba(253, 224, 71, 0.85)); }
-      50% { transform: scale(1.12) rotate(8deg); filter: drop-shadow(0 0 18px rgba(253, 224, 71, 1)); }
-    }
-
-    .ornament-btn { cursor: pointer; touch-action: manipulation; outline: none; transition: transform 0.18s ease, filter 0.18s ease; }
-    .ornament-btn:hover, .ornament-btn:focus-visible { filter: brightness(1.25); }
-
     .glass-card {
-      background: rgba(15, 29, 53, 0.68);
+      background: rgba(15, 29, 53, 0.72);
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-
-    .countdown-box {
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.09), rgba(15, 23, 42, 0.72));
-      border: 1px solid rgba(251, 191, 36, 0.24);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .countdown-box:hover { transform: translateY(-4px); border-color: rgba(251, 191, 36, 0.55); }
-
-    .ornament-swing { transform-origin: top center; animation: gentle-pendulum 4.2s ease-in-out infinite; }
-    @keyframes gentle-pendulum { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-
-    .snow-hills { position: fixed; bottom: 0; left: 0; width: 100%; height: 120px; pointer-events: none; z-index: 10; }
-    #snowCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
-    input[type="range"].festive-slider { accent-color: #fbbf24; cursor: pointer; }
-
-    .fx-hidden .light-wire, .fx-hidden .shooting-star, .fx-hidden #snowCanvas { opacity: 0; pointer-events: none; }
-
     #uruguayVideoModal:not(.is-open) { display: none !important; }
     #uruguayVideoModal.is-open { display: flex !important; }
   </style>
 </head>
-<body class="relative selection:bg-amber-400 selection:text-slate-950">
+<body class="p-4 sm:p-8 flex items-center justify-center">
 
-  <canvas id="snowCanvas" aria-hidden="true"></canvas>
-  <div id="shootingStar" class="shooting-star" aria-hidden="true"></div>
-
-  <header class="light-wire" aria-hidden="true">
-    <div id="lightsContainer" class="bulb-group"></div>
-  </header>
-
-  <main class="relative z-30 max-w-5xl mx-auto px-4 sm:px-6 pt-16 pb-28 flex flex-col items-center">
-
-    <!-- Controles de música -->
-    <section aria-label="Controles festivos" class="w-full flex flex-wrap items-center justify-between gap-3 mb-6">
-      <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-900/70 border border-amber-300/25 text-xs sm:text-sm text-amber-200 backdrop-blur-md">
-        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-        <span>Polo Norte en vivo • Rumbo al 25 de diciembre</span>
+  <!-- Cielo animado con mapa de ruta desde el Polo Norte, trineo mejorado y país/tramo actual -->
+  <section aria-label="Ruta de Papá Noel desde el Polo Norte" class="w-full max-w-5xl glass-card rounded-3xl p-3 sm:p-5 mb-7 relative overflow-hidden">
+    <!-- Encabezado de ruta y país/región actual -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1 relative z-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/65 border border-amber-300/30 text-xs sm:text-sm text-amber-200">
+        <span>🧭</span>
+        <span id="routeCountryBadge">Polo Norte • Preparando despegue</span>
       </div>
+      <div class="text-xs text-slate-300">
+        Avance de ruta: <strong id="routeProgressText" class="text-amber-300 tabular-nums">0%</strong>
+      </div>
+    </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="prevSongBtn" type="button" title="Canción anterior" aria-label="Canción anterior" class="px-3 py-2.5 rounded-full text-xs sm:text-sm bg-slate-900/80 hover:bg-slate-800 text-slate-100 border border-white/15 transition active:scale-95">⏮</button>
-        <button id="musicToggleBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full font-semibold text-sm bg-gradient-to-r from-red-600 to-rose-500 hover:from-red-500 hover:to-rose-400 text-white shadow-lg shadow-red-950/50 border border-red-300/30 transition active:scale-95">
-          <span id="musicIcon" aria-hidden="true">🎵</span>
-          <span id="musicLabel">Reproducir Villancicos</span>
+    <!-- Escenario del mapa + trineo animado -->
+    <div id="routeStage" class="relative w-full h-48 sm:h-56 rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-b from-[#071933] via-[#0d2b52] to-[#0a1f3d]">
+      <!-- Mapa estilizado de fondo desde el Polo Norte -->
+      <svg viewBox="0 0 900 260" preserveAspectRatio="xMidYMid slice" class="w-full h-full opacity-80" aria-hidden="true">
+        <!-- Meridiano y paralelos suaves -->
+        <ellipse cx="450" cy="25" rx="380" ry="38" fill="none" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4 6" />
+        <ellipse cx="450" cy="25" rx="250" ry="85" fill="none" stroke="rgba(148,163,184,0.14)" stroke-dasharray="4 6" />
+        <line x1="450" y1="15" x2="450" y2="255" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 6" />
+
+        <!-- Polo Norte -->
+        <circle cx="450" cy="24" r="18" fill="rgba(224,242,254,0.18)" />
+        <circle cx="450" cy="24" r="5" fill="#FDE047" />
+        <text x="450" y="13" text-anchor="middle" fill="#FEF08A" font-size="11" font-weight="700">POLO NORTE</text>
+
+        <!-- Siluetas simplificadas de regiones / países de referencia -->
+        <path d="M230 58 L335 45 L370 72 L310 96 L240 86 Z" fill="#1e3a5f" stroke="#60a5fa" stroke-opacity="0.35" />
+        <text x="285" y="74" text-anchor="middle" fill="#cbd5e1" font-size="11">Canadá</text>
+
+        <path d="M385 44 L445 38 L462 76 L412 88 Z" fill="#1e3a5f" stroke="#60a5fa" stroke-opacity="0.35" />
+        <text x="424" y="66" text-anchor="middle" fill="#cbd5e1" font-size="10">Groenlandia</text>
+
+        <path d="M530 62 L635 56 L660 98 L585 112 L535 92 Z" fill="#1e3a5f" stroke="#60a5fa" stroke-opacity="0.35" />
+        <text x="595" y="86" text-anchor="middle" fill="#cbd5e1" font-size="11">Europa</text>
+
+        <path d="M185 104 L320 100 L335 142 L220 148 Z" fill="#1b3354" stroke="#38bdf8" stroke-opacity="0.28" />
+        <text x="260" y="128" text-anchor="middle" fill="#94a3b8" font-size="10">EE. UU.</text>
+
+        <path d="M310 156 L385 152 L412 195 L368 246 L332 232 L315 186 Z" fill="#1b3354" stroke="#38bdf8" stroke-opacity="0.28" />
+        <text x="358" y="192" text-anchor="middle" fill="#cbd5e1" font-size="10">Sudamérica</text>
+        <circle cx="367" cy="222" r="4" fill="#34d399" />
+        <circle cx="367" cy="222" r="10" fill="none" stroke="#34d399" stroke-opacity="0.55" />
+        <text x="398" y="225" fill="#6ee7b7" font-size="9" font-weight="700">Uruguay</text>
+
+        <!-- Ruta desde el Polo Norte -->
+        <path
+          id="santaFlightPath"
+          d="M450 24 C 350 48, 255 82, 235 128 C 215 170, 315 178, 367 222 C 460 175, 585 115, 740 135"
+          fill="none"
+          stroke="#fbbf24"
+          stroke-width="2.5"
+          stroke-dasharray="6 6"
+          opacity="0.75"
+        />
+      </svg>
+
+      <!-- Trineo animado posicionado a lo largo de la ruta -->
+      <div id="mapSleigh" class="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 pointer-events-none transition-transform duration-150">
+        <div class="animate-bounce" style="animation-duration: 2.4s;">
+          <svg width="150" height="68" viewBox="0 0 260 105" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 78 Q 42 70, 68 79" stroke="#FBBF24" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 6"/>
+            <path d="M36 82 H112 C121 82 127 76 128 68" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>
+            <path d="M52 72 V82 M96 72 V82" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M40 46 L48 72 H112 C122 72 128 63 126 52 L120 52 L114 66 H56 L49 46 Z" fill="#EF4444"/>
+            <ellipse cx="101" cy="48" rx="12" ry="13" fill="#DC2626"/>
+            <circle cx="102" cy="30" r="8.5" fill="#FDBA74"/>
+            <path d="M94 31 C93 40, 108 42, 110 33 C106 35, 99 35, 94 31 Z" fill="#F8FAFC"/>
+            <path d="M93 26 C95 14, 110 12, 118 20" stroke="#DC2626" stroke-width="7" stroke-linecap="round"/>
+            <rect x="92" y="23" width="19" height="5" rx="2.5" fill="#F8FAFC"/>
+            <circle cx="119" cy="21" r="4" fill="#F8FAFC"/>
+            <ellipse cx="195" cy="47" rx="18" ry="10.5" fill="#B45309"/>
+            <path d="M209 42 L222 28 L233 32 L224 45 Z" fill="#B45309"/>
+            <circle cx="238" cy="31.5" r="4" fill="#EF4444"/>
+            <path d="M219 27 L215 15 M224 27 L226 14" stroke="#FDE68A" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pie con control de velocidad / recorrido + prueba de video -->
+    <div class="flex flex-wrap items-center justify-between gap-2 px-1 pt-2.5 text-xs text-slate-300/90 border-t border-white/10 mt-3">
+      <span id="routeDetailText">Siguiendo la trayectoria navideña desde el Polo Norte.</span>
+      <div class="flex items-center gap-4">
+        <button
+          id="testUruguayVideoBtn"
+          type="button"
+          class="text-emerald-300 hover:text-emerald-200 font-medium underline underline-offset-4 transition"
+        >
+          Probar video Uruguay
         </button>
-        <button id="nextSongBtn" type="button" title="Siguiente canción" aria-label="Siguiente canción" class="px-3 py-2.5 rounded-full text-xs sm:text-sm bg-slate-900/80 hover:bg-slate-800 text-slate-100 border border-white/15 transition active:scale-95">⏭</button>
-
-        <select id="songSelect" aria-label="Seleccionar villancico" class="px-3 py-2.5 rounded-full text-xs sm:text-sm bg-slate-900/80 hover:bg-slate-800 text-slate-100 border border-white/15 focus:outline-none focus:border-amber-400 transition">
-          <option value="jingle">Jingle Bells</option>
-          <option value="silent">Noche de Paz (Silent Night)</option>
-          <option value="wish">We Wish You a Merry Christmas</option>
-          <option value="deck">Deck the Halls</option>
-          <option value="joy">Joy to the World</option>
-        </select>
-
-        <button id="loopModeBtn" type="button" title="Cambiar modo de reproducción" class="px-3 py-2.5 rounded-full text-xs font-medium bg-amber-400/20 text-amber-200 border border-amber-300/40 hover:bg-amber-400/30 transition">🔁 Continuo</button>
-
-        <div class="flex items-center gap-2 px-3 py-2 rounded-full bg-slate-900/75 border border-white/15 text-xs text-slate-300">
-          <span aria-hidden="true">🔊</span>
-          <input id="volumeSlider" type="range" min="0" max="100" value="35" aria-label="Volumen de la música" class="festive-slider w-16 sm:w-20" />
-        </div>
-      </div>
-    </section>
-
-    <!-- Ajustes de nieve y efectos -->
-    <section aria-label="Ajustes de nieve y efectos" class="w-full flex flex-wrap items-center justify-between gap-2.5 mb-5 px-1 text-xs text-slate-300">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="text-slate-400 font-medium">❄️ Nieve:</span>
-        <button type="button" data-snow-mode="light" class="snow-mode-btn px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 transition">Suave</button>
-        <button type="button" data-snow-mode="heavy" class="snow-mode-btn px-3 py-1 rounded-full bg-sky-400/20 text-sky-200 border border-sky-300/40 transition">Intensa</button>
-        <button type="button" data-snow-mode="blizzard" class="snow-mode-btn px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 transition">Ventisca</button>
-      </div>
-
-      <button id="fxToggleBtn" type="button" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 text-amber-200 border border-white/15 transition">
-        ✨ Efectos visuales: Activos
-      </button>
-    </section>
-
-    <!-- Mapa sin API key (proyección Equirectangular / Mercator embebida) + trineo animado -->
-    <section aria-label="Ruta de Papá Noel desde el Polo Norte" class="w-full glass-card rounded-3xl p-3 sm:p-5 mb-7 relative overflow-hidden">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1 relative z-10">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/65 border border-amber-300/30 text-xs sm:text-sm text-amber-200">
-          <span>🧭</span>
-          <span id="routeCountryBadge">Polo Norte • Preparando despegue</span>
-        </div>
-        <div class="text-xs text-slate-300">
-          Avance de ruta: <strong id="routeProgressText" class="text-amber-300 tabular-nums">0%</strong>
-        </div>
-      </div>
-
-      <div id="routeStage" class="relative w-full h-56 sm:h-64 rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-b from-[#071933] via-[#0d2b52] to-[#0a1f3d]">
-        <svg id="worldMapSvg" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" class="w-full h-full" aria-label="Mapa mundial sin API key">
-          <!-- Grilla de latitudes y longitudes -->
-          <g stroke="rgba(148,163,184,0.14)" stroke-width="1" stroke-dasharray="4 6">
-            <line x1="0" y1="84" x2="1000" y2="84" />
-            <line x1="0" y1="168" x2="1000" y2="168" />
-            <line x1="0" y1="252" x2="1000" y2="252" />
-            <line x1="0" y1="336" x2="1000" y2="336" />
-            <line x1="200" y1="0" x2="200" y2="420" />
-            <line x1="400" y1="0" x2="400" y2="420" />
-            <line x1="600" y1="0" x2="600" y2="420" />
-            <line x1="800" y1="0" x2="800" y2="420" />
-          </g>
-
-          <!-- Continentes simplificados -->
-          <g fill="#1b3559" stroke="#60a5fa" stroke-opacity="0.35" stroke-width="1.2">
-            <!-- Norteamérica -->
-            <path d="M95 55 L265 42 L315 88 L285 155 L235 198 L188 188 L145 142 L85 102 Z" />
-            <!-- Groenlandia -->
-            <path d="M345 34 L435 28 L452 78 L385 96 Z" />
-            <!-- Sudamérica -->
-            <path d="M268 214 L348 208 L398 265 L368 358 L322 396 L295 348 L272 278 Z" />
-            <!-- Europa -->
-            <path d="M485 68 L615 58 L645 118 L575 154 L495 142 Z" />
-            <!-- África -->
-            <path d="M482 166 L588 164 L636 225 L605 322 L548 345 L502 275 Z" />
-            <!-- Asia -->
-            <path d="M632 62 L895 68 L925 162 L845 232 L725 224 L655 165 Z" />
-          </g>
-
-          <!-- Etiquetas -->
-          <g fill="#cbd5e1" font-size="12" font-weight="600">
-            <text x="195" y="122" text-anchor="middle">Norteamérica</text>
-            <text x="398" y="64" text-anchor="middle" font-size="11">Groenlandia</text>
-            <text x="328" y="275" text-anchor="middle">Sudamérica</text>
-            <text x="558" y="114" text-anchor="middle">Europa</text>
-            <text x="552" y="242" text-anchor="middle">África</text>
-            <text x="775" y="148" text-anchor="middle">Asia</text>
-          </g>
-
-          <!-- Marcadores clave -->
-          <circle cx="450" cy="24" r="6" fill="#fde047" />
-          <text x="450" y="14" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="700">POLO NORTE</text>
-
-          <circle cx="344" cy="356" r="6" fill="#34d399" />
-          <circle cx="344" cy="356" r="13" fill="none" stroke="#34d399" stroke-opacity="0.6" />
-          <text x="364" y="360" fill="#6ee7b7" font-size="12" font-weight="700">Uruguay 🇺🇾</text>
-
-          <!-- Ruta completa punteada + estela recorrida -->
-          <path
-            id="santaFlightPath"
-            d="M450 24 C 385 52, 265 92, 215 152 C 185 190, 295 255, 344 356 C 430 285, 515 145, 558 108 C 655 95, 760 128, 860 165"
-            fill="none"
-            stroke="#fbbf24"
-            stroke-width="2.5"
-            stroke-dasharray="6 7"
-            opacity="0.55"
-          />
-          <path
-            id="santaTrailPath"
-            d="M450 24 C 385 52, 265 92, 215 152 C 185 190, 295 255, 344 356 C 430 285, 515 145, 558 108 C 655 95, 760 128, 860 165"
-            fill="none"
-            stroke="#fde047"
-            stroke-width="3.5"
-            stroke-linecap="round"
-          />
-        </svg>
-
-        <!-- Trineo animado -->
-        <div id="mapSleigh" class="sleigh-runner">
-          <div class="sleigh-bob flex items-center gap-1">
-            <svg width="145" height="64" viewBox="0 0 260 105" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Papá Noel en su trineo">
-              <path d="M12 78 Q 42 70, 68 79" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 6" opacity="0.85"/>
-              <path d="M36 82 H112 C121 82 127 76 128 68" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"/>
-              <path d="M52 72 V82 M96 72 V82" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
-              <path d="M40 46 L48 72 H112 C122 72 128 63 126 52 L120 52 L114 66 H56 L49 46 Z" fill="#EF4444"/>
-              <ellipse cx="101" cy="48" rx="12" ry="13" fill="#DC2626"/>
-              <circle cx="102" cy="30" r="8.5" fill="#FDBA74"/>
-              <path d="M94 31 C93 40, 108 42, 110 33 C106 35, 99 35, 94 31 Z" fill="#F8FAFC"/>
-              <path d="M93 26 C95 14, 110 12, 118 20" stroke="#DC2626" stroke-width="7" stroke-linecap="round"/>
-              <rect x="92" y="23" width="19" height="5" rx="2.5" fill="#F8FAFC"/>
-              <circle cx="119" cy="21" r="4" fill="#F8FAFC"/>
-              <path d="M112 43 Q 145 48, 178 44" stroke="#FDE047" stroke-width="1.8" stroke-dasharray="3 2"/>
-              <g class="reindeer-leg-a">
-                <path d="M184 56 L176 70 L170 68" stroke="#92400E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </g>
-              <g class="reindeer-leg-b">
-                <path d="M206 53 L216 65 L222 63" stroke="#92400E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </g>
-              <ellipse cx="195" cy="47" rx="18" ry="10.5" fill="#B45309"/>
-              <path d="M209 42 L222 28 L233 32 L224 45 Z" fill="#B45309"/>
-              <circle cx="238" cy="31.5" r="4" fill="#EF4444"/>
-              <path d="M219 27 L215 15 M224 27 L226 14" stroke="#FDE68A" stroke-width="2.6" stroke-linecap="round"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-2 px-1 pt-2.5 text-xs text-slate-300/90 border-t border-white/10 mt-3">
-        <span id="routeDetailText">Mapa sin API key • Ruta desde el Polo Norte hasta Uruguay.</span>
-        <div class="flex items-center gap-4">
-          <button id="testUruguayVideoBtn" type="button" class="text-emerald-300 hover:text-emerald-200 font-medium underline underline-offset-4 transition">
-            Probar video Uruguay
-          </button>
-          <button id="boostSleighBtn" type="button" class="text-amber-300 hover:text-amber-200 font-medium underline underline-offset-4 transition">
-            Acelerar recorrido
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contador principal -->
-    <section aria-labelledby="mainHeading" class="w-full glass-card rounded-3xl p-6 sm:p-10 text-center relative">
-      <div class="hidden sm:flex items-start justify-between px-6 -mt-12 mb-4 pointer-events-none select-none" aria-hidden="true">
-        <div class="ornament-swing flex flex-col items-center">
-          <span class="w-0.5 h-8 bg-amber-200/60"></span>
-          <span class="w-8 h-8 rounded-full bg-gradient-to-br from-red-400 via-red-600 to-red-900 border border-amber-200/40 shadow-lg flex items-center justify-center text-xs">❄️</span>
-        </div>
-        <div class="ornament-swing flex flex-col items-center" style="animation-delay: -1.6s;">
-          <span class="w-0.5 h-10 bg-amber-200/60"></span>
-          <span class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-200 via-amber-400 to-amber-700 border border-white/40 shadow-lg flex items-center justify-center text-xs text-slate-900 font-bold">★</span>
-        </div>
-        <div class="ornament-swing flex flex-col items-center" style="animation-delay: -2.8s;">
-          <span class="w-0.5 h-8 bg-amber-200/60"></span>
-          <span class="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 via-emerald-600 to-emerald-900 border border-amber-200/40 shadow-lg flex items-center justify-center text-xs">🎄</span>
-        </div>
-      </div>
-
-      <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-amber-300 font-semibold mb-2">
-        🎄 Cuenta Regresiva Oficial • Navidad 🎄
-      </p>
-
-      <h1 id="mainHeading" class="font-festive text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-3">
-        ¿Cuánto falta para que llegue <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-red-400">Papá Noel</span>?
-      </h1>
-
-      <p id="targetDateCaption" class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-8">
-        Calculando el tiempo restante hasta la medianoche del 25 de diciembre...
-      </p>
-
-      <div id="countdownGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-3xl mx-auto mb-6">
-        <div class="countdown-box rounded-2xl p-6 sm:p-7 flex flex-col items-center justify-center">
-          <span id="daysValue" class="font-festive text-5xl sm:text-7xl font-bold text-amber-300 tabular-nums leading-none">00</span>
-          <span class="mt-3 text-xs sm:text-sm uppercase tracking-[0.2em] text-slate-200 font-semibold">Días</span>
-        </div>
-
-        <div class="countdown-box rounded-2xl p-6 sm:p-7 flex flex-col items-center justify-center">
-          <span id="hoursValue" class="font-festive text-5xl sm:text-7xl font-bold text-rose-300 tabular-nums leading-none">00</span>
-          <span class="mt-3 text-xs sm:text-sm uppercase tracking-[0.2em] text-slate-200 font-semibold">Horas</span>
-        </div>
-
-        <div class="countdown-box rounded-2xl p-6 sm:p-7 flex flex-col items-center justify-center">
-          <span id="minutesValue" class="font-festive text-5xl sm:text-7xl font-bold text-emerald-300 tabular-nums leading-none">00</span>
-          <span class="mt-3 text-xs sm:text-sm uppercase tracking-[0.2em] text-slate-200 font-semibold">Minutos</span>
-        </div>
-      </div>
-
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm text-slate-300 mb-6">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10">
-          <span>⏱️</span>
-          <span>Precisión en vivo: <strong id="secondsInline" class="text-amber-200 tabular-nums">00</strong> seg</span>
-        </span>
-        <span id="festiveMessage" class="text-amber-200/95 font-medium">¡Prepará las galletitas y la leche!</span>
-      </div>
-
-      <div id="arrivalBanner" class="hidden max-w-2xl mx-auto mb-6 p-5 rounded-2xl bg-gradient-to-r from-red-600/35 via-amber-500/25 to-emerald-600/35 border border-amber-300/50">
-        <p class="font-festive text-2xl sm:text-3xl font-bold text-amber-200 mb-1">🎅 ¡Ho, Ho, Ho! ¡Papá Noel ya está aquí! 🎁</p>
-        <p class="text-sm text-slate-100">¡Feliz Navidad! El trineo ha aterrizado con regalos y mucha alegría navideña.</p>
-      </div>
-
-      <div class="pt-2 border-t border-white/10 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400">
-        <button id="previewArrivalBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-amber-200 border border-amber-300/20 transition">
-          Simular llegada de Papá Noel
+        <button
+          id="boostSleighBtn"
+          type="button"
+          class="text-amber-300 hover:text-amber-200 font-medium underline underline-offset-4 transition"
+        >
+          Acelerar recorrido
         </button>
-        <span id="syncStatusText">Sincronizado con tu hora local</span>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Árbol interactivo, regalos y chimenea -->
-    <section aria-label="Rincón navideño interactivo" class="w-full grid grid-cols-1 lg:grid-cols-12 gap-5 mt-7">
-      <div class="lg:col-span-6 glass-card rounded-3xl p-5 sm:p-6 flex flex-col items-center justify-between">
-        <div class="w-full flex items-center justify-between mb-2">
-          <h2 class="font-festive text-xl font-bold text-white">🎄 Árbol Interactivo</h2>
-          <button id="cycleTreeLightsBtn" type="button" class="text-xs px-3 py-1 rounded-full bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-300/35 transition">
-            Cambiar colores
-          </button>
-        </div>
-        <p class="text-xs text-slate-300 mb-3 text-center">Tocá o hacé clic en las esferas para encenderlas y cambiar su color.</p>
-
-        <svg viewBox="0 0 260 230" class="w-full max-w-[260px] h-auto select-none" role="img" aria-label="Árbol de Navidad interactivo con esferas de colores">
-          <g id="treeStar" class="star-twinkle" style="pointer-events: none;" transform="translate(130, 24)">
-            <polygon points="0,-16 4.7,-5.2 16,-4.8 7.2,2.2 10.2,13.2 0,7 -10.2,13.2 -7.2,2.2 -16,-4.8 -4.7,-5.2" fill="#FDE047" stroke="#FEF9C3" stroke-width="1.2" />
-          </g>
-          <rect x="114" y="182" width="32" height="28" rx="4" fill="#78350F" style="pointer-events: none;" />
-          <polygon points="130,36 68,104 192,104" fill="#047857" style="pointer-events: none;" />
-          <polygon points="130,72 54,146 206,146" fill="#059669" style="pointer-events: none;" />
-          <polygon points="130,112 40,186 220,186" fill="#10B981" style="pointer-events: none;" />
-          <path d="M92 92 Q 130 106, 168 92" stroke="#FDE68A" stroke-width="2.5" fill="none" stroke-dasharray="4 4" opacity="0.7" style="pointer-events: none;" />
-          <path d="M76 134 Q 130 152, 184 134" stroke="#FDE68A" stroke-width="2.5" fill="none" stroke-dasharray="4 4" opacity="0.7" style="pointer-events: none;" />
-          <path d="M62 174 Q 130 194, 198 174" stroke="#FDE68A" stroke-width="2.5" fill="none" stroke-dasharray="4 4" opacity="0.7" style="pointer-events: none;" />
-          <g id="treeOrnamentsGroup"></g>
-        </svg>
-
-        <p id="treeStatusCaption" class="text-xs text-amber-200/90 mt-2">
-          Esferas encendidas: <strong id="litOrnamentsCount">0</strong>
-        </p>
-      </div>
-
-      <div class="lg:col-span-6 flex flex-col gap-5">
-        <div class="glass-card rounded-3xl p-5 sm:p-6">
-          <h2 class="font-festive text-xl font-bold text-white mb-1">🎁 Regalos con Mensajes</h2>
-          <p class="text-xs text-slate-300 mb-4">Abrí cada regalo para descubrir un deseo navideño.</p>
-
-          <div class="grid grid-cols-3 gap-3 mb-4">
-            <button type="button" data-gift-index="0" class="gift-btn group flex flex-col items-center justify-center p-3.5 rounded-2xl bg-red-500/20 hover:bg-red-500/30 border border-red-300/35 transition active:scale-95">
-              <span class="text-3xl group-hover:scale-110 transition-transform" aria-hidden="true">🎁</span>
-              <span class="text-xs font-semibold text-rose-200 mt-1">Regalo 1</span>
-            </button>
-            <button type="button" data-gift-index="1" class="gift-btn group flex flex-col items-center justify-center p-3.5 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-300/35 transition active:scale-95">
-              <span class="text-3xl group-hover:scale-110 transition-transform" aria-hidden="true">🎀</span>
-              <span class="text-xs font-semibold text-emerald-200 mt-1">Regalo 2</span>
-            </button>
-            <button type="button" data-gift-index="2" class="gift-btn group flex flex-col items-center justify-center p-3.5 rounded-2xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/35 transition active:scale-95">
-              <span class="text-3xl group-hover:scale-110 transition-transform" aria-hidden="true">🧸</span>
-              <span class="text-xs font-semibold text-amber-200 mt-1">Regalo 3</span>
-            </button>
-          </div>
-
-          <div id="giftMessageBox" class="p-3.5 rounded-2xl bg-slate-950/55 border border-amber-300/25 text-xs sm:text-sm text-amber-100 min-h-[54px] flex items-center">
-            ✨ Elegí un regalo para leer tu mensaje especial de Navidad.
-          </div>
-        </div>
-
-        <div class="glass-card rounded-3xl p-5 flex items-center gap-4">
-          <div class="relative w-20 h-20 shrink-0 rounded-2xl bg-amber-950/70 border border-amber-400/30 flex items-center justify-center overflow-hidden" aria-hidden="true">
-            <div class="hearth-glow w-12 h-12 rounded-full bg-gradient-to-t from-orange-600 via-amber-400 to-yellow-200 blur-[2px]"></div>
-            <span class="relative text-3xl">🔥</span>
-          </div>
-          <div>
-            <h2 class="font-festive text-lg font-bold text-white">🔥 Chimenea Encendida</h2>
-            <p class="text-xs sm:text-sm text-slate-300">Luz cálida de hogar mientras afuera cae la nieve y Papá Noel recorre el cielo.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <div class="snow-hills" aria-hidden="true">
-    <svg viewBox="0 0 1440 160" preserveAspectRatio="none" class="w-full h-full">
-      <path d="M90 110 L115 62 L140 110 Z M95 92 L115 50 L135 92 Z" fill="#064e3b" opacity="0.8"/>
-      <path d="M180 115 L202 72 L224 115 Z" fill="#065f46" opacity="0.75"/>
-      <path d="M1220 112 L1246 60 L1272 112 Z M1225 90 L1246 46 L1267 90 Z" fill="#064e3b" opacity="0.8"/>
-      <path d="M1310 116 L1332 76 L1354 116 Z" fill="#065f46" opacity="0.75"/>
-      <path d="M0 115 Q 360 65, 760 110 T 1440 95 L1440 160 L0 160 Z" fill="#cbd5e1" opacity="0.7"/>
-      <path d="M0 128 Q 420 90, 880 126 T 1440 112 L1440 160 L0 160 Z" fill="#f1f5f9"/>
-    </svg>
-  </div>
-
-  <!-- Modal de video al llegar a Uruguay (cerrado por defecto) -->
-  <div id="uruguayVideoModal" class="fixed inset-0 z-50 items-center justify-center bg-slate-950/85 backdrop-blur-md p-4" role="dialog" aria-modal="true" aria-labelledby="uruguayVideoTitle">
+  <!-- Modal de video al llegar a Uruguay -->
+  <div
+    id="uruguayVideoModal"
+    class="fixed inset-0 z-50 items-center justify-center bg-slate-950/85 backdrop-blur-md p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="uruguayVideoTitle"
+  >
     <div class="glass-card w-full max-w-2xl rounded-3xl p-4 sm:p-6 relative border border-amber-300/40">
       <div class="flex items-center justify-between gap-3 mb-3">
         <div>
           <p class="text-xs uppercase tracking-widest text-emerald-300 font-semibold">🇺🇾 Llegada confirmada</p>
-          <h2 id="uruguayVideoTitle" class="font-festive text-xl sm:text-2xl font-bold text-white">¡Papá Noel llegó a Uruguay!</h2>
+          <h2 id="uruguayVideoTitle" class="text-xl sm:text-2xl font-bold text-white">¡Papá Noel llegó a Uruguay!</h2>
         </div>
-        <button id="closeUruguayVideoBtn" type="button" class="px-3 py-1.5 rounded-full text-xs bg-white/10 hover:bg-white/20 text-white transition">Cerrar ✕</button>
+        <button id="closeUruguayVideoBtn" type="button" class="px-3 py-1.5 rounded-full text-xs bg-white/10 hover:bg-white/20 text-white transition">
+          Cerrar ✕
+        </button>
       </div>
 
       <div class="rounded-2xl overflow-hidden bg-black aspect-video border border-white/10">
@@ -536,7 +153,7 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 mt-3 text-xs text-slate-300">
-        <span>Colocá tu archivo en <code class="text-amber-200">./papa-noel-uruguay.mp4</code> o cambiá el <code class="text-amber-200">src</code>.</span>
+        <span>Colocá tu archivo en <code class="text-amber-200">./papa-noel-uruguay.mp4</code> (o cambiá el <code class="text-amber-200">src</code>).</span>
         <button id="unmuteUruguayVideoBtn" type="button" class="px-3 py-1.5 rounded-full bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-300/35 transition">
           🔊 Activar sonido
         </button>
@@ -545,186 +162,6 @@
   </div>
 
   <script>
-    const FestiveFX = {
-      mode: 'heavy',
-      enabled: true,
-      burstFrames: 0,
-      setMode(newMode) {
-        this.mode = newMode;
-        document.querySelectorAll('.snow-mode-btn').forEach((btn) => {
-          const active = btn.dataset.snowMode === newMode;
-          btn.className = active
-            ? 'snow-mode-btn px-3 py-1 rounded-full bg-sky-400/20 text-sky-200 border border-sky-300/40 transition'
-            : 'snow-mode-btn px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 transition';
-        });
-      },
-      triggerBurst(frames = 90) {
-        if (this.enabled) this.burstFrames = frames;
-      }
-    };
-
-    document.querySelectorAll('.snow-mode-btn').forEach((btn) => {
-      btn.addEventListener('click', () => FestiveFX.setMode(btn.dataset.snowMode));
-    });
-
-    const fxToggleBtn = document.getElementById('fxToggleBtn');
-    fxToggleBtn.addEventListener('click', () => {
-      FestiveFX.enabled = !FestiveFX.enabled;
-      document.body.classList.toggle('fx-hidden', !FestiveFX.enabled);
-      fxToggleBtn.textContent = FestiveFX.enabled ? '✨ Efectos visuales: Activos' : '✨ Efectos visuales: Pausados';
-    });
-
-    const shootingStarEl = document.getElementById('shootingStar');
-    setInterval(() => {
-      if (!FestiveFX.enabled || !shootingStarEl) return;
-      shootingStarEl.classList.remove('active');
-      void shootingStarEl.offsetWidth;
-      shootingStarEl.classList.add('active');
-    }, 9500);
-
-    (function renderTopLights() {
-      const container = document.getElementById('lightsContainer');
-      const colors = ['bulb-red', 'bulb-gold', 'bulb-green', 'bulb-blue'];
-      const count = Math.max(12, Math.min(28, Math.floor(window.innerWidth / 56)));
-      container.innerHTML = '';
-      for (let i = 0; i < count; i++) {
-        const bulb = document.createElement('div');
-        bulb.className = `bulb ${colors[i % colors.length]}`;
-        bulb.style.animationDelay = `${(i * 0.17) % 2.4}s`;
-        container.appendChild(bulb);
-      }
-    })();
-
-    (function initSnow() {
-      const canvas = document.getElementById('snowCanvas');
-      const ctx = canvas.getContext('2d');
-      let width = (canvas.width = window.innerWidth);
-      let height = (canvas.height = window.innerHeight);
-
-      window.addEventListener('resize', () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      });
-
-      const flakes = Array.from({ length: 170 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: 1.5 + Math.random() * 3.2,
-        speedY: 0.8 + Math.random() * 1.8,
-        drift: Math.random() * Math.PI * 2,
-        opacity: 0.45 + Math.random() * 0.55
-      }));
-
-      function draw() {
-        ctx.clearRect(0, 0, width, height);
-        if (FestiveFX.enabled) {
-          const multiplier = FestiveFX.mode === 'light' ? 0.45 : FestiveFX.mode === 'blizzard' ? 2.2 : 1;
-          const windX = FestiveFX.mode === 'blizzard' ? 2.1 : 0.35;
-          const activeCount = FestiveFX.mode === 'light' ? 75 : flakes.length;
-          if (FestiveFX.burstFrames > 0) FestiveFX.burstFrames--;
-
-          for (let i = 0; i < activeCount; i++) {
-            const f = flakes[i];
-            f.drift += 0.015;
-            f.y += f.speedY * multiplier * (FestiveFX.burstFrames > 0 ? 1.7 : 1);
-            f.x += Math.sin(f.drift) * 0.6 + windX;
-            if (f.y > height + 10) { f.y = -10; f.x = Math.random() * width; }
-            if (f.x > width + 10) f.x = -10;
-            if (f.x < -10) f.x = width + 10;
-
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(248, 250, 252, ${f.opacity})`;
-            ctx.fill();
-          }
-        }
-        requestAnimationFrame(draw);
-      }
-      draw();
-    })();
-
-    const FestiveAudio = (() => {
-      let ctx = null;
-      let isPlaying = false;
-      let continuous = true;
-      let timerId = null;
-      let stepIndex = 0;
-
-      const musicToggleBtn = document.getElementById('musicToggleBtn');
-      const musicIcon = document.getElementById('musicIcon');
-      const musicLabel = document.getElementById('musicLabel');
-      const songSelect = document.getElementById('songSelect');
-      const prevSongBtn = document.getElementById('prevSongBtn');
-      const nextSongBtn = document.getElementById('nextSongBtn');
-      const loopModeBtn = document.getElementById('loopModeBtn');
-      const volumeSlider = document.getElementById('volumeSlider');
-
-      const N = {
-        C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
-        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00
-      };
-
-      const SONGS = {
-        jingle: { tempo: 138, notes: [[N.E5,1],[N.E5,1],[N.E5,2],[N.E5,1],[N.E5,1],[N.E5,2],[N.E5,1],[N.G5,1],[N.C5,1.5],[N.D5,0.5],[N.E5,4]] },
-        silent: { tempo: 84, notes: [[N.G4,1.5],[N.A4,0.5],[N.G4,1],[N.E4,3],[N.D5,2],[N.D5,1],[N.B4,3],[N.C5,2],[N.C5,1],[N.G4,3]] },
-        wish: { tempo: 132, notes: [[N.C5,1],[N.F5,1],[N.F5,0.5],[N.G5,0.5],[N.F5,0.5],[N.E5,0.5],[N.D5,1],[N.D5,1],[N.E5,1],[N.C5,1],[N.F5,2]] },
-        deck: { tempo: 128, notes: [[N.G5,1.5],[N.F5,0.5],[N.E5,1],[N.D5,1],[N.C5,1],[N.D5,1],[N.E5,1],[N.C5,1],[N.C5,2]] },
-        joy: { tempo: 124, notes: [[N.C5,1.5],[N.B4,0.5],[N.A4,1],[N.G4,1.5],[N.F4,0.5],[N.E4,1],[N.D4,1],[N.C4,3]] }
-      };
-
-      function ensureContext() {
-        if (!ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          ctx = new AudioCtx();
-        }
-        if (ctx.state === 'suspended') ctx.resume();
-      }
-
-      function playTone(freq, durationSec, volumeScale = 1) {
-        if (!ctx || !freq) return;
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        const masterVol = (Number(volumeSlider.value) / 100) * 0.22 * volumeScale;
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(Math.max(0.0001, masterVol), now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.05, durationSec * 0.92));
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + durationSec);
-      }
-
-      function scheduleNext() {
-        if (!isPlaying) return;
-        const song = SONGS[songSelect.value] || SONGS.jingle;
-        const beatSec = 60 / song.tempo;
-        if (stepIndex >= song.notes.length) {
-          stepIndex = 0;
-          if (!continuous) { stop(); return; }
-        }
-        const [freq, beats] = song.notes[stepIndex];
-        const durSec = beats * beatSec;
-        playTone(freq, durSec);
-        stepIndex++;
-        timerId = setTimeout(scheduleNext, durSec * 1000);
-      }
-
-      function start() { ensureContext(); isPlaying = true; stepIndex = 0; musicIcon.textContent = '⏸️'; musicLabel.textContent = 'Pausar Villancicos'; clearTimeout(timerId); scheduleNext(); }
-      function stop() { isPlaying = false; clearTimeout(timerId); musicIcon.textContent = '🎵'; musicLabel.textContent = 'Reproducir Villancicos'; }
-      function playChime(freq = 880) { if (!FestiveFX.enabled) return; ensureContext(); playTone(freq, 0.22, 0.55); }
-
-      musicToggleBtn.addEventListener('click', () => (isPlaying ? stop() : start()));
-      songSelect.addEventListener('change', () => { stepIndex = 0; if (isPlaying) { clearTimeout(timerId); scheduleNext(); } });
-      prevSongBtn.addEventListener('click', () => { const l = songSelect.options.length; songSelect.selectedIndex = (songSelect.selectedIndex - 1 + l) % l; songSelect.dispatchEvent(new Event('change')); });
-      nextSongBtn.addEventListener('click', () => { const l = songSelect.options.length; songSelect.selectedIndex = (songSelect.selectedIndex + 1) % l; songSelect.dispatchEvent(new Event('change')); });
-      loopModeBtn.addEventListener('click', () => { continuous = !continuous; loopModeBtn.textContent = continuous ? '🔁 Continuo' : '🔂 Una vez'; });
-
-      return { playChime };
-    })();
-
     (function initUruguayArrivalVideo() {
       const modal = document.getElementById('uruguayVideoModal');
       const video = document.getElementById('uruguayArrivalVideo');
@@ -738,12 +175,11 @@
       let prevProg = null;
       let readyForLiveTrigger = false;
 
-      setTimeout(() => { readyForLiveTrigger = true; }, 1800);
+      setTimeout(() => { readyForLiveTrigger = true; }, 1500);
 
-      async function openUruguayVideo({ allowAutoplay = true } = {}) {
+      async function openUruguayVideo() {
         modal.classList.add('is-open');
         video.currentTime = 0;
-        if (!allowAutoplay) return;
         try {
           video.muted = true;
           await video.play();
@@ -757,98 +193,35 @@
 
       closeBtn?.addEventListener('click', closeUruguayVideo);
       modal.addEventListener('click', (e) => { if (e.target === modal) closeUruguayVideo(); });
-      unmuteBtn?.addEventListener('click', async () => { video.muted = false; try { await video.play(); } catch (_) {} });
-      testBtn?.addEventListener('click', () => { hasTriggered = true; openUruguayVideo({ allowAutoplay: true }); });
-
-      window.SantaUruguayVideo = {
-        checkProgress(prog) {
-          if (prevProg === null) { prevProg = prog; return; }
-          const crossedUruguay = prevProg < 0.55 && prog >= 0.55;
-          prevProg = prog;
-          if (readyForLiveTrigger && !hasTriggered && crossedUruguay) {
-            hasTriggered = true;
-            openUruguayVideo({ allowAutoplay: true });
-            FestiveFX.triggerBurst(140);
-          }
-        },
-        reset() { hasTriggered = false; prevProg = null; },
-        triggerNow() {
-          hasTriggered = true;
-          openUruguayVideo({ allowAutoplay: true });
-          FestiveFX.triggerBurst(140);
-        }
-      };
-    })();
-
-    (function initCountdown() {
-      const daysEl = document.getElementById('daysValue');
-      const hoursEl = document.getElementById('hoursValue');
-      const minutesEl = document.getElementById('minutesValue');
-      const secondsEl = document.getElementById('secondsInline');
-      const captionEl = document.getElementById('targetDateCaption');
-      const messageEl = document.getElementById('festiveMessage');
-      const syncTextEl = document.getElementById('syncStatusText');
-      const arrivalBanner = document.getElementById('arrivalBanner');
-      const previewBtn = document.getElementById('previewArrivalBtn');
-
-      let simulatedArrival = false;
-
-      function getNextChristmasMidnight(now) {
-        const year = now.getFullYear();
-        let target = new Date(year, 11, 25, 0, 0, 0, 0);
-        if (now.getTime() >= target.getTime()) {
-          target = new Date(year + 1, 11, 25, 0, 0, 0, 0);
-        }
-        return target;
-      }
-
-      const pad2 = (n) => String(Math.max(0, Math.floor(n))).padStart(2, '0');
-
-      function update() {
-        const now = new Date();
-        const target = getNextChristmasMidnight(now);
-        const diffMs = simulatedArrival ? 0 : Math.max(0, target.getTime() - now.getTime());
-
-        const totalSeconds = Math.floor(diffMs / 1000);
-        const days = Math.floor(totalSeconds / 86400);
-        const hours = Math.floor((totalSeconds % 86400) / 3600);
-        const minutes = Math.floor((totalSeconds % 3600) / 60);
-        const seconds = totalSeconds % 60;
-
-        daysEl.textContent = pad2(days);
-        hoursEl.textContent = pad2(hours);
-        minutesEl.textContent = pad2(minutes);
-        secondsEl.textContent = pad2(seconds);
-
-        captionEl.textContent = 'Objetivo: 25 de diciembre a las 00:00 (hora local de tu dispositivo).';
-        syncTextEl.textContent = `Actualizado: ${now.toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
-
-        const arrived = simulatedArrival || diffMs <= 0;
-        arrivalBanner.classList.toggle('hidden', !arrived);
-        messageEl.textContent = arrived
-          ? '🎅 ¡Papá Noel ya llegó con el trineo lleno de regalos!'
-          : '🎄 ¡Prepará las galletitas, la leche y el arbolito!';
-      }
-
-      previewBtn.addEventListener('click', () => {
-        simulatedArrival = !simulatedArrival;
-        previewBtn.textContent = simulatedArrival ? 'Volver a cuenta regresiva real' : 'Simular llegada de Papá Noel';
-        if (simulatedArrival) {
-          FestiveFX.triggerBurst(140);
-          FestiveAudio.playChime(880);
-          window.SantaUruguayVideo?.triggerNow();
-        }
-        update();
+      unmuteBtn?.addEventListener('click', async () => {
+        video.muted = false;
+        try { await video.play(); } catch (_) {}
+      });
+      testBtn?.addEventListener('click', () => {
+        hasTriggered = true;
+        openUruguayVideo();
       });
 
-      update();
-      setInterval(update, 1000);
+      window.SantaUruguayVideo = {
+        checkProgress(prog, isTurbo) {
+          if (prevProg === null) { prevProg = prog; return; }
+          const crossedUruguay = prevProg < 0.62 && prog >= 0.62;
+          prevProg = prog;
+          if (readyForLiveTrigger && !hasTriggered && (crossedUruguay || (!isTurbo && prog >= 0.62))) {
+            hasTriggered = true;
+            openUruguayVideo();
+          }
+        },
+        reset() {
+          hasTriggered = false;
+          prevProg = null;
+        }
+      };
     })();
 
     (function initMapSleigh() {
       const stage = document.getElementById('routeStage');
       const pathEl = document.getElementById('santaFlightPath');
-      const trailEl = document.getElementById('santaTrailPath');
       const sleighEl = document.getElementById('mapSleigh');
       const badgeEl = document.getElementById('routeCountryBadge');
       const progressEl = document.getElementById('routeProgressText');
@@ -857,22 +230,16 @@
 
       if (!stage || !pathEl || !sleighEl) return;
 
-      const totalLen = pathEl.getTotalLength();
-      if (trailEl) {
-        trailEl.style.strokeDasharray = `${totalLen}`;
-        trailEl.style.strokeDashoffset = `${totalLen}`;
-      }
-
       const checkpoints = [
-        { max: 0.16, label: 'Polo Norte', detail: 'Despegando desde el Polo Norte con el trineo cargado.' },
-        { max: 0.36, label: 'Norteamérica', detail: 'Cruzando cielos de Canadá y EE. UU.' },
-        { max: 0.62, label: 'Sudamérica (Uruguay)', detail: 'Sobrevolando Uruguay y el Cono Sur.' },
-        { max: 0.82, label: 'Europa', detail: 'Repartiendo magia por Europa.' },
-        { max: 1.01, label: 'Asia y ruta global', detail: 'Completando el recorrido navideño.' }
+        { max: 0.15, label: 'Polo Norte', detail: 'Despegando desde el Polo Norte con el trineo cargado.' },
+        { max: 0.35, label: 'Canadá y Groenlandia', detail: 'Cruzando cielos árticos y norteamericanos.' },
+        { max: 0.55, label: 'América del Norte', detail: 'Repartiendo magia sobre Norteamérica.' },
+        { max: 0.78, label: 'Sudamérica (rumbo a Uruguay)', detail: 'Descendiendo hacia Sudamérica y el Cono Sur.' },
+        { max: 1.01, label: 'Europa y ruta global', detail: 'Recorriendo el resto del planeta en Nochebuena.' }
       ];
 
       let turbo = false;
-      let demoProg = 0;
+      let demoOffset = 0;
 
       function getRealProgress() {
         const now = new Date();
@@ -885,132 +252,38 @@
       }
 
       function positionSleigh() {
-        const prog = turbo ? (demoProg = (demoProg + 0.0025) % 1) : getRealProgress();
+        const totalLen = pathEl.getTotalLength();
+        const baseProg = getRealProgress();
+        const prog = turbo ? (demoOffset = (demoOffset + 0.004) % 1) : baseProg;
+
         const pt = pathEl.getPointAtLength(totalLen * prog);
-        const rect = stage.getBoundingClientRect();
-        const x = (pt.x / 1000) * rect.width;
-        const y = (pt.y / 420) * rect.height;
+        const stageRect = stage.getBoundingClientRect();
 
-        sleighEl.style.transform = `translate3d(${x - 72.5}px, ${y - 32}px, 0)`;
-        if (trailEl) trailEl.style.strokeDashoffset = `${totalLen * (1 - prog)}`;
+        const scaleX = stageRect.width / 900;
+        const scaleY = stageRect.height / 260;
 
-        progressEl.textContent = `${Math.round(prog * 100)}%`;
+        sleighEl.style.left = `${pt.x * scaleX}px`;
+        sleighEl.style.top = `${pt.y * scaleY}px`;
+
+        const pct = Math.round(prog * 100);
+        progressEl.textContent = `${pct}%`;
+
         const cp = checkpoints.find((c) => prog <= c.max) || checkpoints[checkpoints.length - 1];
         badgeEl.textContent = `En camino • ${cp.label}`;
         detailEl.textContent = cp.detail;
 
-        if (turbo) window.SantaUruguayVideo?.checkProgress(prog);
+        window.SantaUruguayVideo?.checkProgress(prog, turbo);
         requestAnimationFrame(positionSleigh);
       }
 
       boostBtn?.addEventListener('click', () => {
         turbo = !turbo;
-        demoProg = 0;
+        demoOffset = 0;
         window.SantaUruguayVideo?.reset();
         boostBtn.textContent = turbo ? 'Volver a ruta real' : 'Acelerar recorrido';
-        FestiveFX.triggerBurst(70);
       });
 
       positionSleigh();
-    })();
-
-    (function initInteractiveTree() {
-      const group = document.getElementById('treeOrnamentsGroup');
-      const countEl = document.getElementById('litOrnamentsCount');
-      const cycleBtn = document.getElementById('cycleTreeLightsBtn');
-
-      const PALETTE = [
-        { name: 'Rojo', fill: '#F87171', glow: '#EF4444' },
-        { name: 'Dorado', fill: '#FDE047', glow: '#F59E0B' },
-        { name: 'Celeste', fill: '#38BDF8', glow: '#0284C7' },
-        { name: 'Rosa', fill: '#F472B6', glow: '#DB2777' },
-        { name: 'Blanco cálido', fill: '#FEF9C3', glow: '#FACC15' }
-      ];
-
-      const POSITIONS = [
-        { x: 130, y: 56 }, { x: 108, y: 84 }, { x: 152, y: 84 }, { x: 130, y: 102 },
-        { x: 92, y: 124 }, { x: 130, y: 128 }, { x: 168, y: 124 }, { x: 76, y: 162 },
-        { x: 112, y: 166 }, { x: 148, y: 166 }, { x: 184, y: 162 }
-      ];
-
-      const state = POSITIONS.map((_, idx) => ({ lit: idx % 2 === 0, colorIdx: idx % PALETTE.length }));
-
-      function renderTree() {
-        group.innerHTML = '';
-        let litCount = 0;
-        state.forEach((item, idx) => {
-          const pos = POSITIONS[idx];
-          const color = PALETTE[item.colorIdx];
-          if (item.lit) litCount++;
-
-          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-          g.setAttribute('class', 'ornament-btn');
-          g.setAttribute('role', 'button');
-          g.setAttribute('tabindex', '0');
-          g.setAttribute('aria-label', `Esfera ${idx + 1}: ${item.lit ? 'encendida' : 'apagada'}, color ${color.name}`);
-
-          if (item.lit) {
-            const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-            halo.setAttribute('cx', pos.x); halo.setAttribute('cy', pos.y); halo.setAttribute('r', '13');
-            halo.setAttribute('fill', color.glow); halo.setAttribute('opacity', '0.35');
-            halo.style.pointerEvents = 'none';
-            g.appendChild(halo);
-          }
-
-          const hitArea = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-          hitArea.setAttribute('cx', pos.x); hitArea.setAttribute('cy', pos.y); hitArea.setAttribute('r', '12');
-          hitArea.setAttribute('fill', 'transparent');
-
-          const sphere = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-          sphere.setAttribute('cx', pos.x); sphere.setAttribute('cy', pos.y); sphere.setAttribute('r', '6.5');
-          sphere.setAttribute('fill', item.lit ? color.fill : '#334155');
-          sphere.setAttribute('stroke', item.lit ? '#FFFFFF' : '#64748B');
-          sphere.setAttribute('stroke-width', '1.4');
-          sphere.style.pointerEvents = 'none';
-
-          g.appendChild(hitArea);
-          g.appendChild(sphere);
-
-          let touchedRecently = false;
-          const activate = (e) => {
-            if (e && e.type === 'touchend') { e.preventDefault(); touchedRecently = true; setTimeout(() => { touchedRecently = false; }, 350); }
-            else if (e && e.type === 'click' && touchedRecently) return;
-            if (!item.lit) item.lit = true;
-            else item.colorIdx = (item.colorIdx + 1) % PALETTE.length;
-            FestiveAudio.playChime(660 + idx * 35);
-            renderTree();
-          };
-
-          g.addEventListener('touchend', activate, { passive: false });
-          g.addEventListener('click', activate);
-          g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(e); } });
-          group.appendChild(g);
-        });
-        countEl.textContent = String(litCount);
-      }
-
-      cycleBtn.addEventListener('click', () => {
-        state.forEach((item) => { item.lit = true; item.colorIdx = (item.colorIdx + 1) % PALETTE.length; });
-        FestiveAudio.playChime(880);
-        renderTree();
-      });
-      renderTree();
-    })();
-
-    (function initGifts() {
-      const messages = [
-        '🎁 ¡Que esta Navidad traiga paz, abrazos sinceros y mucha alegría a tu hogar!',
-        '🎄 ¡Que cada día del nuevo año venga cargado de salud, proyectos lindos y buenas noticias!',
-        '⭐ ¡Que nunca falten motivos para sonreír, compartir y celebrar con quienes querés!'
-      ];
-      const box = document.getElementById('giftMessageBox');
-      document.querySelectorAll('.gift-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.dataset.giftIndex) || 0;
-          box.textContent = messages[idx] || messages[0];
-          FestiveAudio.playChime(784);
-        });
-      });
     })();
   </script>
 </body>

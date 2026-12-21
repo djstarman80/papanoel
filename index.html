@@ -156,7 +156,6 @@
 
     .fx-hidden .light-wire, .fx-hidden .shooting-star, .fx-hidden #snowCanvas { opacity: 0; pointer-events: none; }
 
-    /* Modal estrictamente oculto por defecto */
     #uruguayVideoModal { display: none; }
     #uruguayVideoModal.is-open { display: flex; }
   </style>
@@ -231,7 +230,6 @@
       </div>
 
       <div id="routeStage" class="relative w-full h-56 sm:h-64 rounded-2xl overflow-hidden border border-white/10 bg-[#071933]">
-        <!-- Fallback SVG si World_Map_FIFA.jpg no carga -->
         <svg id="fallbackMapSvg" viewBox="0 0 1000 460" preserveAspectRatio="none" class="absolute inset-0 w-full h-full opacity-55 pointer-events-none">
           <g fill="#163256" stroke="#60a5fa" stroke-opacity="0.35" stroke-width="1.5">
             <path d="M90 65 L270 50 L320 98 L280 165 L220 205 L165 180 L110 130 Z" />
@@ -243,7 +241,6 @@
           </g>
         </svg>
 
-        <!-- Imagen opcional del repo -->
         <img
           id="fifaMapImg"
           src="./World_Map_FIFA.jpg"
@@ -426,7 +423,7 @@
     </svg>
   </div>
 
-  <!-- Modal de video (oculto al cargar) -->
+  <!-- Modal de video (oculto al cargar, sin aviso de subida) -->
   <div id="uruguayVideoModal" class="fixed inset-0 z-50 items-center justify-center bg-slate-950/85 backdrop-blur-md p-4" role="dialog" aria-modal="true">
     <div class="glass-card w-full max-w-2xl rounded-3xl p-4 sm:p-6 relative border border-amber-300/40">
       <div class="flex items-center justify-between gap-3 mb-3">
@@ -444,9 +441,8 @@
         </video>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 mt-3 text-xs text-slate-300">
-        <span id="videoStatusHint">Subí tu video como <code class="text-amber-200">papa-noel-uruguay.mp4</code> en la raíz del repo.</span>
-        <button id="unmuteUruguayVideoBtn" type="button" class="px-3 py-1.5 rounded-full bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-300/35">
+      <div class="flex justify-end mt-3">
+        <button id="unmuteUruguayVideoBtn" type="button" class="px-3 py-1.5 rounded-full text-xs bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-300/35">
           🔊 Activar sonido
         </button>
       </div>
@@ -596,7 +592,6 @@
       const closeBtn = document.getElementById('closeUruguayVideoBtn');
       const unmuteBtn = document.getElementById('unmuteUruguayVideoBtn');
       const testBtn = document.getElementById('testUruguayVideoBtn');
-      const hintEl = document.getElementById('videoStatusHint');
 
       modal.classList.remove('is-open');
       let hasTriggered = false, prevProg = null;
@@ -607,9 +602,7 @@
           video.currentTime = 0;
           video.muted = true;
           await video.play();
-        } catch (_) {
-          if (hintEl) hintEl.textContent = 'No se encontró papa-noel-uruguay.mp4 o el navegador bloqueó el autoplay.';
-        }
+        } catch (_) {}
       }
       function closeModal() { video.pause(); modal.classList.remove('is-open'); }
 

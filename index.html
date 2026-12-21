@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cuenta Regresiva Navideña — Llegada de Papá Noel</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -28,6 +30,7 @@
       font-family: 'Fredoka', 'Inter', sans-serif;
     }
 
+    /* Guirnalda superior */
     .light-wire {
       position: fixed;
       top: 0;
@@ -126,6 +129,7 @@
       50% { rotate: 3deg; }
     }
 
+    /* Trineo animado */
     .sleigh-runner {
       position: absolute;
       top: 0;
@@ -135,7 +139,7 @@
       gap: 6px;
       will-change: transform;
       pointer-events: none;
-      filter: drop-shadow(0 8px 18px rgba(251, 191, 36, 0.32));
+      filter: drop-shadow(0 8px 18px rgba(251, 191, 36, 0.38));
     }
 
     .sleigh-bob {
@@ -168,15 +172,16 @@
     }
 
     .shooting-star {
-      position: absolute;
-      top: 18px;
-      left: 65%;
+      position: fixed;
+      top: 68px;
+      left: 72%;
       width: 90px;
       height: 2px;
       background: linear-gradient(90deg, rgba(254, 240, 138, 0.95), rgba(254, 240, 138, 0));
       border-radius: 999px;
       opacity: 0;
       pointer-events: none;
+      z-index: 25;
       transform: rotate(-22deg);
     }
 
@@ -282,6 +287,20 @@
       pointer-events: none;
     }
 
+    /* Ajustes Leaflet en tema oscuro */
+    .leaflet-container {
+      background: #071933;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .leaflet-control-attribution {
+      background: rgba(2, 6, 23, 0.72) !important;
+      color: #cbd5e1 !important;
+      font-size: 10px !important;
+    }
+    .leaflet-control-attribution a {
+      color: #fde68a !important;
+    }
+
     /* Control estricto del modal para que NUNCA se abra al cargar */
     #uruguayVideoModal:not(.is-open) {
       display: none !important;
@@ -295,6 +314,7 @@
 <body class="relative selection:bg-amber-400 selection:text-slate-950">
 
   <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <div id="shootingStar" class="shooting-star" aria-hidden="true"></div>
 
   <header class="light-wire" aria-hidden="true">
     <div id="lightsContainer" class="bulb-group"></div>
@@ -348,7 +368,7 @@
       </button>
     </section>
 
-    <!-- Mapa de ruta desde el Polo Norte + trineo completo animado -->
+    <!-- Mapa real con ruta desde el Polo Norte + trineo animado -->
     <section aria-label="Ruta de Papá Noel desde el Polo Norte" class="w-full glass-card rounded-3xl p-3 sm:p-5 mb-7 relative overflow-hidden">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1 relative z-10">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/65 border border-amber-300/30 text-xs sm:text-sm text-amber-200">
@@ -360,59 +380,13 @@
         </div>
       </div>
 
-      <div id="routeStage" class="relative w-full h-48 sm:h-56 rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-b from-[#071933] via-[#0d2b52] to-[#0a1f3d]">
-        <div class="absolute top-3 right-6 w-11 h-11 rounded-full bg-amber-100/90 shadow-[0_0_28px_rgba(253,230,138,0.6)] pointer-events-none" aria-hidden="true"></div>
-        <div id="shootingStar" class="shooting-star" aria-hidden="true"></div>
+      <div id="routeStage" class="relative w-full h-64 sm:h-72 rounded-2xl overflow-hidden border border-white/10 bg-[#071933]">
+        <div id="santaRealMap" class="w-full h-full z-0"></div>
 
-        <svg viewBox="0 0 900 260" preserveAspectRatio="none" class="w-full h-full opacity-90" aria-hidden="true">
-          <ellipse cx="450" cy="25" rx="380" ry="38" fill="none" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4 6" />
-          <ellipse cx="450" cy="25" rx="250" ry="85" fill="none" stroke="rgba(148,163,184,0.14)" stroke-dasharray="4 6" />
-          <line x1="450" y1="15" x2="450" y2="255" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 6" />
-
-          <circle cx="450" cy="24" r="18" fill="rgba(224,242,254,0.18)" />
-          <circle cx="450" cy="24" r="5" fill="#FDE047" />
-          <text x="450" y="13" text-anchor="middle" fill="#FEF08A" font-size="11" font-weight="700">POLO NORTE</text>
-
-          <path d="M230 58 L335 45 L370 72 L310 96 L240 86 Z" fill="#1e3a5f" stroke="#60a5fa" stroke-opacity="0.35" />
-          <text x="285" y="74" text-anchor="middle" fill="#cbd5e1" font-size="11">Canadá</text>
-
-          <path d="M385 44 L445 38 L462 76 L412 88 Z" fill="#1e3a5f" stroke="#60a5fa" stroke-opacity="0.35" />
-          <text x="424" y="66" text-anchor="middle" fill="#cbd5e1" font-size="10">Groenlandia</text>
-
-          <path d="M530 62 L635 56 L660 98 L585 112 L535 92 Z" fill="#1e3a5f" stroke="#60a5fa" stroke-opacity="0.35" />
-          <text x="595" y="86" text-anchor="middle" fill="#cbd5e1" font-size="11">Europa</text>
-
-          <path d="M185 104 L320 100 L335 142 L220 148 Z" fill="#1b3354" stroke="#38bdf8" stroke-opacity="0.28" />
-          <text x="260" y="128" text-anchor="middle" fill="#94a3b8" font-size="10">EE. UU.</text>
-
-          <path d="M310 156 L385 152 L412 195 L368 246 L332 232 L315 186 Z" fill="#1b3354" stroke="#38bdf8" stroke-opacity="0.28" />
-          <text x="358" y="192" text-anchor="middle" fill="#cbd5e1" font-size="10">Sudamérica</text>
-          <circle cx="367" cy="222" r="5" fill="#34d399" />
-          <circle cx="367" cy="222" r="11" fill="none" stroke="#34d399" stroke-opacity="0.55" />
-          <text x="404" y="225" fill="#6ee7b7" font-size="10" font-weight="700">Uruguay</text>
-
-          <path
-            id="santaFlightPath"
-            d="M450 24 C 350 48, 255 82, 235 128 C 215 170, 315 178, 367 222 C 460 175, 585 115, 740 135"
-            fill="none"
-            stroke="#fbbf24"
-            stroke-width="2.5"
-            stroke-dasharray="6 6"
-            opacity="0.5"
-          />
-          <path
-            id="santaTrailPath"
-            d="M450 24 C 350 48, 255 82, 235 128 C 215 170, 315 178, 367 222 C 460 175, 585 115, 740 135"
-            fill="none"
-            stroke="#fde047"
-            stroke-width="3.2"
-            stroke-linecap="round"
-          />
-        </svg>
-
-        <div id="mapSleigh" class="sleigh-runner">
+        <!-- Trineo superpuesto sincronizado con coordenadas reales -->
+        <div id="mapSleigh" class="sleigh-runner z-[450]">
           <div class="sleigh-bob flex items-center gap-1">
-            <svg width="150" height="68" viewBox="0 0 260 105" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Papá Noel en su trineo tirado por un reno">
+            <svg width="145" height="64" viewBox="0 0 260 105" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Papá Noel en su trineo tirado por un reno">
               <path d="M12 78 Q 42 70, 68 79" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 6" opacity="0.85"/>
               <circle cx="8" cy="72" r="2.5" fill="#FDE047"/>
               <circle cx="24" cy="84" r="2" fill="#FBBF24"/>
@@ -468,7 +442,7 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 px-1 pt-2.5 text-xs text-slate-300/90 border-t border-white/10 mt-3">
-        <span id="routeDetailText">Siguiendo la trayectoria navideña desde el Polo Norte.</span>
+        <span id="routeDetailText">Siguiendo la trayectoria real desde el Polo Norte hasta Uruguay.</span>
         <div class="flex items-center gap-4">
           <button id="testUruguayVideoBtn" type="button" class="text-emerald-300 hover:text-emerald-200 font-medium underline underline-offset-4 transition">
             Probar video Uruguay
@@ -955,34 +929,76 @@
       setInterval(update, 1000);
     })();
 
-    (function initMapSleigh() {
-      const stage = document.getElementById('routeStage');
-      const pathEl = document.getElementById('santaFlightPath');
-      const trailEl = document.getElementById('santaTrailPath');
+    (function initRealSantaMap() {
+      const mapContainer = document.getElementById('santaRealMap');
       const sleighEl = document.getElementById('mapSleigh');
       const badgeEl = document.getElementById('routeCountryBadge');
       const progressEl = document.getElementById('routeProgressText');
       const detailEl = document.getElementById('routeDetailText');
       const boostBtn = document.getElementById('boostSleighBtn');
 
-      if (!stage || !pathEl || !sleighEl) return;
+      if (!mapContainer || !sleighEl || typeof L === 'undefined') return;
 
-      const totalLen = pathEl.getTotalLength();
-      if (trailEl) {
-        trailEl.style.strokeDasharray = `${totalLen}`;
-        trailEl.style.strokeDashoffset = `${totalLen}`;
-      }
+      const map = L.map('santaRealMap', {
+        center: [22, -45],
+        zoom: 2,
+        minZoom: 2,
+        maxZoom: 6,
+        worldCopyJump: true,
+        attributionControl: true
+      });
 
-      const checkpoints = [
-        { max: 0.15, label: 'Polo Norte', detail: 'Despegando desde el Polo Norte con el trineo cargado.' },
-        { max: 0.35, label: 'Canadá y Groenlandia', detail: 'Cruzando cielos árticos y norteamericanos.' },
-        { max: 0.55, label: 'América del Norte', detail: 'Repartiendo magia sobre Norteamérica.' },
-        { max: 0.78, label: 'Sudamérica (Uruguay)', detail: 'Sobrevolando Uruguay y el Cono Sur.' },
-        { max: 1.01, label: 'Europa y ruta global', detail: 'Recorriendo el resto del planeta en Nochebuena.' }
+      const darkTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        subdomains: 'abcd',
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap &copy; CARTO'
+      });
+
+      const osmFallback = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap'
+      });
+
+      darkTiles.on('tileerror', () => {
+        if (!map.hasLayer(osmFallback)) {
+          osmFallback.addTo(map);
+        }
+      });
+      darkTiles.addTo(map);
+
+      const waypoints = [
+        { lat: 84.0, lng: -45.0, label: 'Polo Norte', detail: 'Despegando desde el Polo Norte con el trineo cargado.' },
+        { lat: 64.0, lng: -51.5, label: 'Groenlandia / Canadá', detail: 'Cruzando cielos árticos y norteamericanos.' },
+        { lat: 39.8, lng: -98.5, label: 'Estados Unidos', detail: 'Repartiendo regalos sobre Norteamérica.' },
+        { lat: -34.9, lng: -56.16, label: 'Uruguay (Montevideo)', detail: 'Sobrevolando Uruguay y el Cono Sur.' },
+        { lat: 50.1, lng: 14.4, label: 'Europa', detail: 'Continuando la ruta navideña por Europa.' }
       ];
 
+      const routeCoords = waypoints.map((p) => [p.lat, p.lng]);
+
+      L.polyline(routeCoords, {
+        color: '#fbbf24',
+        weight: 2.5,
+        opacity: 0.45,
+        dashArray: '6 8'
+      }).addTo(map);
+
+      const trailLine = L.polyline([], {
+        color: '#fde047',
+        weight: 3.5,
+        opacity: 0.95
+      }).addTo(map);
+
+      L.circleMarker([84.0, -45.0], { radius: 6, color: '#fde047', fillColor: '#fde047', fillOpacity: 0.9 })
+        .bindTooltip('Polo Norte')
+        .addTo(map);
+
+      L.circleMarker([-34.9, -56.16], { radius: 7, color: '#34d399', fillColor: '#10b981', fillOpacity: 0.95 })
+        .bindTooltip('Uruguay 🇺🇾')
+        .addTo(map);
+
       let turbo = false;
-      let demoOffset = 0;
+      let demoProg = 0;
 
       function getRealProgress() {
         const now = new Date();
@@ -994,45 +1010,53 @@
         return (now - start) / (target - start);
       }
 
-      function positionSleigh() {
-        const baseProg = getRealProgress();
-        const prog = turbo ? (demoOffset = (demoOffset + 0.003) % 1) : baseProg;
+      function interpolateRoute(prog) {
+        const clamped = Math.max(0, Math.min(1, prog));
+        const segments = waypoints.length - 1;
+        const scaled = clamped * segments;
+        const idx = Math.min(segments - 1, Math.floor(scaled));
+        const localT = scaled - idx;
 
-        const pt = pathEl.getPointAtLength(totalLen * prog);
-        const nextPt = pathEl.getPointAtLength(Math.min(totalLen, totalLen * prog + 4));
-        const angleDeg = Math.max(-18, Math.min(18, (Math.atan2(nextPt.y - pt.y, nextPt.x - pt.x) * 180) / Math.PI));
+        const a = waypoints[idx];
+        const b = waypoints[idx + 1];
+        const lat = a.lat + (b.lat - a.lat) * localT;
+        const lng = a.lng + (b.lng - a.lng) * localT;
 
-        const stageRect = stage.getBoundingClientRect();
-        const x = (pt.x / 900) * stageRect.width;
-        const y = (pt.y / 260) * stageRect.height;
+        return { lat, lng, activePoint: localT > 0.5 ? b : a };
+      }
 
-        sleighEl.style.transform = `translate3d(${x - 75}px, ${y - 34}px, 0) rotate(${angleDeg * 0.35}deg)`;
+      function updateSleighPosition() {
+        const prog = turbo ? (demoProg = (demoProg + 0.0022) % 1) : getRealProgress();
+        const { lat, lng, activePoint } = interpolateRoute(prog);
 
-        if (trailEl) {
-          trailEl.style.strokeDashoffset = `${totalLen * (1 - prog)}`;
-        }
+        const point = map.latLngToContainerPoint([lat, lng]);
+        sleighEl.style.transform = `translate3d(${point.x - 72.5}px, ${point.y - 32}px, 0)`;
+
+        const traveled = routeCoords.filter((_, i) => i / (waypoints.length - 1) <= prog);
+        traveled.push([lat, lng]);
+        trailLine.setLatLngs(traveled);
 
         progressEl.textContent = `${Math.round(prog * 100)}%`;
-        const cp = checkpoints.find((c) => prog <= c.max) || checkpoints[checkpoints.length - 1];
-        badgeEl.textContent = `En camino • ${cp.label}`;
-        detailEl.textContent = cp.detail;
+        badgeEl.textContent = `En camino • ${activePoint.label}`;
+        detailEl.textContent = activePoint.detail;
 
         if (turbo) {
           window.SantaUruguayVideo?.checkProgress(prog);
         }
 
-        requestAnimationFrame(positionSleigh);
+        requestAnimationFrame(updateSleighPosition);
       }
 
       boostBtn?.addEventListener('click', () => {
         turbo = !turbo;
-        demoOffset = 0;
+        demoProg = 0;
         window.SantaUruguayVideo?.reset();
         boostBtn.textContent = turbo ? 'Volver a ruta real' : 'Acelerar recorrido';
         FestiveFX.triggerBurst(70);
       });
 
-      positionSleigh();
+      setTimeout(() => map.invalidateSize(), 200);
+      updateSleighPosition();
     })();
 
     (function initInteractiveTree() {
